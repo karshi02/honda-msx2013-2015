@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng M-Code và G-Code trong CNC</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        h1 {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>Bảng Giải Thích Chi Tiết M-Code và G-Code trong CNC</h1>
+    <h2>M-Code</h2>
+    <table>
+        <tr>
+            <th>Mã Lệnh</th>
+            <th>Ý Nghĩa</th>
+            <th>Chi Tiết</th>
+        </tr>
+        <tr><td>M00</td><td>Dừng chương trình</td><td>Máy dừng mọi hoạt động cho đến khi người vận hành tiếp tục.</td></tr>
+        <tr><td>M01</td><td>Dừng chương trình tùy chọn</td><td>Tương tự M00 nhưng chỉ dừng nếu chế độ dừng tùy chọn được bật.</td></tr>
+        <tr><td>M02</td><td>Kết thúc chương trình</td><td>Kết thúc chương trình và dừng trục chính, làm mát.</td></tr>
+        <tr><td>M03</td><td>Bật trục chính quay thuận</td><td>Trục chính quay theo chiều kim đồng hồ.</td></tr>
+        <tr><td>M04</td><td>Bật trục chính quay ngược</td><td>Trục chính quay ngược chiều kim đồng hồ.</td></tr>
+        <tr><td>M05</td><td>Dừng trục chính</td><td>Dừng quay trục chính ngay lập tức.</td></tr>
+        <tr><td>M06</td><td>Thay đổi dao</td><td>Thực hiện lệnh thay dao tự động.</td></tr>
+        <tr><td>M08</td><td>Bật làm mát</td><td>Kích hoạt hệ thống làm mát bằng dung dịch.</td></tr>
+        <tr><td>M09</td><td>Tắt làm mát</td><td>Tắt tất cả các hệ thống làm mát.</td></tr>
+        <tr><td>M30</td><td>Kết thúc chương trình và quay về đầu</td><td>Kết thúc chương trình, dừng máy, đưa về đầu chương trình.</td></tr>
+    </table>
+    
+    <h2>G-Code</h2>
+    <table>
+        <tr>
+            <th>Mã Lệnh</th>
+            <th>Ý Nghĩa</th>
+            <th>Chi Tiết</th>
+        </tr>
+        <tr><td>G00</td><td>Di chuyển nhanh (Rapid positioning)</td></tr>
+        <tr><td>G01</td><td>Nội suy tuyến tính (Linear interpolation)</td></tr>
+        <tr><td>G02</td><td>Nội suy tròn theo chiều kim đồng hồ (Clockwise circular interpolation)</td></tr>
+        <tr><td>G03</td><td>Nội suy tròn ngược chiều kim đồng hồ (Counterclockwise circular interpolation)</td></tr>
+        <tr><td>G04</td><td>Dừng chương trình trong một khoảng thời gian (Dwell)</td></tr>
+        <tr><td>G09</td><td>Dừng chính xác tại điểm đến (Exact stop)</td></tr>
+        <tr><td>G10</td><td>Thiết lập giá trị offset (Programmable data input)</td></tr>
+        <tr><td>G15</td><td>Hủy hệ tọa độ cực (Cancel polar coordinate interpolation)</td></tr>
+        <tr><td>G16</td><td>Kích hoạt hệ tọa độ cực (Enable polar coordinate interpolation)</td></tr>
+        <tr><td>G17</td><td>Chọn mặt phẳng XY để nội suy (Select XY plane)</td></tr>
+        <tr><td>G18</td><td>Chọn mặt phẳng ZX để nội suy (Select ZX plane)</td></tr>
+        <tr><td>G19</td><td>Chọn mặt phẳng YZ để nội suy (Select YZ plane)</td></tr>
+        <tr><td>G20</td><td>Đơn vị đo là inch (Inch mode)</td></tr>
+        <tr><td>G21</td><td>Đơn vị đo là mm (Metric mode)</td></tr>
+        <tr><td>G22</td><td>Bật giới hạn vùng làm việc (Set work area limit)</td></tr>
+        <tr><td>G23</td><td>Hủy giới hạn vùng làm việc (Cancel work area limit)</td></tr>
+        <tr><td>G27</td><td>Kiểm tra vị trí gốc máy (Machine zero return check)</td></tr>
+        <tr><td>G28</td><td>Di chuyển về gốc máy (Return to machine home)</td></tr>
+        <tr><td>G29</td><td>Quay lại từ điểm gốc máy (Return from machine home)</td></tr>
+        <tr><td>G30</td><td>Di chuyển về vị trí tham chiếu thứ hai (Return to second reference point)</td></tr>
+        <tr><td>G31</td><td>Di chuyển đến khi chạm cảm biến (Skip function)</td></tr>
+        <tr><td>G33</td><td>Cắt ren với bước ren cố định (Thread cutting)</td></tr>
+        <tr><td>G34</td><td>Cắt ren với bước ren thay đổi (Variable pitch threading)</td></tr>
+        <tr><td>G35</td><td>Cắt ren với bước ren không đổi (Constant pitch threading)</td></tr>
+        <tr><td>G40</td><td>Hủy bù bán kính dao (Cancel cutter compensation)</td></tr>
+        <tr><td>G41</td><td>Bù dao bên trái (Cutter compensation left)</td></tr>
+        <tr><td>G42</td><td>Bù dao bên phải (Cutter compensation right)</td></tr>
+        <tr><td>G43</td><td>Bù chiều dài dao dương (Tool length compensation positive)</td></tr>
+        <tr><td>G44</td><td>Bù chiều dài dao âm (Tool length compensation negative)</td></tr>
+        <tr><td>G49</td><td>Hủy bù chiều dài dao (Cancel tool length compensation)</td></tr>
+        <tr><td>G52</td><td>Thiết lập điểm gốc tạm thời (Set temporary work coordinate system)</td></tr>
+        <tr><td>G53</td><td>Chạy theo tọa độ máy (Use machine coordinate system)</td></tr>
+        <tr><td>G54-G59</td><td>Thiết lập hệ tọa độ làm việc (Work coordinate system 1-6)</td></tr>
+        <tr><td>G61</td><td>Chế độ dừng chính xác (Exact stop mode)</td></tr>
+        <tr><td>G62</td><td>Chế độ tự động điều chỉnh tốc độ để vào góc (Automatic corner override)</td></tr>
+        <tr><td>G64</td><td>Chế độ cắt liên tục (Constant velocity mode)</td></tr>
+        <tr><td>G65</td><td>Gọi macro đơn giản (Simple macro call)</td></tr>
+        <tr><td>G66</td><td>Gọi macro lặp lại (Modal macro call)</td></tr>
+        <tr><td>G67</td><td>Hủy chế độ macro (Cancel modal macro)</td></tr>
+        <tr><td>G68</td><td>Xoay hệ tọa độ (Rotate coordinate system)</td></tr>
+        <tr><td>G69</td><td>Hủy xoay hệ tọa độ (Cancel rotation)</td></tr>
+    </table>
+</body>
+</html>

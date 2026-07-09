@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng M-Code trong CNC</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        h1 {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>Bảng Giải Thích Chi Tiết M-Code trong CNC</h1>
+    <table>
+        <tr>
+            <th>Mã Lệnh</th>
+            <th>Ý Nghĩa</th>
+            <th>Chi Tiết</th>
+        </tr>
+        <tr>
+            <td>M00</td>
+            <td>Dừng chương trình</td>
+            <td>Máy dừng mọi hoạt động cho đến khi người vận hành tiếp tục.</td>
+        </tr>
+        <tr>
+            <td>M01</td>
+            <td>Dừng chương trình tùy chọn</td>
+            <td>Tương tự M00 nhưng chỉ dừng nếu chế độ dừng tùy chọn được bật.</td>
+        </tr>
+        <tr>
+            <td>M02</td>
+            <td>Kết thúc chương trình</td>
+            <td>Kết thúc chương trình và dừng trục chính, làm mát.</td>
+        </tr>
+        <tr>
+            <td>M03</td>
+            <td>Bật trục chính quay thuận</td>
+            <td>Trục chính quay theo chiều kim đồng hồ.</td>
+        </tr>
+        <tr>
+            <td>M04</td>
+            <td>Bật trục chính quay ngược</td>
+            <td>Trục chính quay ngược chiều kim đồng hồ.</td>
+        </tr>
+        <tr>
+            <td>M05</td>
+            <td>Dừng trục chính</td>
+            <td>Dừng quay trục chính ngay lập tức.</td>
+        </tr>
+        <tr>
+            <td>M06</td>
+            <td>Thay đổi dao</td>
+            <td>Thực hiện lệnh thay dao tự động.</td>
+        </tr>
+        <tr>
+            <td>M07</td>
+            <td>Bật làm mát sương mù</td>
+            <td>Bật hệ thống làm mát bằng sương.</td>
+        </tr>
+        <tr>
+            <td>M08</td>
+            <td>Bật làm mát bằng dung dịch</td>
+            <td>Kích hoạt hệ thống làm mát bằng dung dịch.</td>
+        </tr>
+        <tr>
+            <td>M09</td>
+            <td>Tắt làm mát</td>
+            <td>Tắt tất cả các hệ thống làm mát.</td>
+        </tr>
+        <tr>
+            <td>M30</td>
+            <td>Kết thúc chương trình và quay về đầu</td>
+            <td>Kết thúc chương trình, dừng máy, đưa về đầu chương trình.</td>
+        </tr>
+    </table>
+</body>
+</html>

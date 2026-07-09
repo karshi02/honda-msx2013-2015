@@ -1,0 +1,6 @@
+Copy thư mục Mach3 tùy theo bo mạch sử dụng thực tế, chép đè vào thư mục cài đặt C:\Mach3
+Ví dụ: 
+1. Nếu sử dụng bo mạch MACH3 LPT thì chép thư mục Mach3 trong thư mục BOB_MACH3_LPT đè vào C:\Mach3
+1. Nếu sử dụng bo mạch MACH3 USB đỏ thì chép thư mục Mach3 trong thư mục \BOB_MACH3_USB_bsmceo4u-pp đè vào C:\Mach3
+1. Nếu sử dụng bo mạch MACH3 USB BL-UsbMach-V2.x thì chép thư mục Mach3 trong thư mục BOB_MACH3_USB_BL-USBMach-V2.x đè vào C:\Mach3
+1. Nếu sử dụng bo mạch MACH3 USB BL-UsbMach-V3.x thì chép thư mục Mach3 trong thư mục \BOB_MACH3_USB_BL-USBMach-V3.x đè vào C:\Mach3

@@ -1,0 +1,1043 @@
+<html xmlns="http://www.w3.org/TR/REC-html40" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:v="urn:schemas-microsoft-com:vml">
+<head><meta charset="utf-8"/>
+<meta content="en-us" http-equiv="Content-Language"/>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<title>Tóm tắt các lệnh G-code</title>
+<!--[if !mso]>
+<style>span.GCodeCharCharCharChar
+	{font-family:"Courier New";
+	}
+h4
+	{margin-top:12.0pt;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:1.3in;
+	text-indent:-51.05pt;
+	page-break-after:avoid;
+	tab-stops:list .25in;
+	font-size:11.0pt;
+	font-family:Arial;
+	}
+span.GCodeLeftChar
+	{font-family:"Courier New";
+	}
+ table.MsoNormalTable
+	{mso-style-parent:"";
+	font-size:10.0pt;
+	font-family:"Times New Roman";
+	}
+</style>
+<![endif]-->
+</head>
+<body>
+<h3 align="center"><font size="6"><a name="Top_Of_File">Tóm tắt mã G</a></font></h3>
+<h3 align="left"><br clear="ALL"/><a href="#G00_Rapid_Move">G0 Định vị nhanh</a><br/>
+<a href="#G01_Linear_Move">G1 Nội suy tuyến tính</a><br/>
+<a href="#G02_&amp;_G03_Arc_Move">G2 Nội suy tròn/Helix theo chiều kim đồng hồ</a><br/>
+<a href="#G02_&amp;_G03_Arc_Move">G3 Nội suy tròn/Helix ngược chiều kim đồng hồ</a><br/>
+<a href="#G4_Dwell_">G4 Dừng chờ</a><br/>
+<a href="#G10_Tool_Offset_and_Work_Offset_Tables">G10 Đặt gốc tọa độ</a><br/>
+<a href="#G12_&amp;_G13_CW/CCW_Circular_Pocket">G12 Khoét lỗ tròn theo chiều kim đồng hồ</a><br/>
+<a href="#G12_&amp;_G13_CW/CCW_Circular_Pocket">G13 Khoét lỗ tròn ngược chiều kim đồng hồ</a><br/>
+<a href="#G15_&amp;_G16_Exit_and_Enter_Polar_Mode_">G15/G16 Di chuyển tọa độ cực trong G0 và G1</a><br/>
+<a href="#G17,G18_&amp;_G19_Plane_Selection">G17 Chọn mặt phẳng XY<br/>G18 Chọn mặt phẳng XZ<br/>G19 Chọn mặt phẳng YZ</a><br/>
+<a href="#G20_&amp;_G21_Unit_Selection">G20/G21 Đơn vị Inch/Milimét</a><br/>
+<a href="#G28_&amp;_G30_Return_to_Home">G28 Trở về gốc</a><br/>
+<a href="#G28.1_Reference_Axis">G28.1 Tham chiếu trục</a><br/>
+<a href="#G28_&amp;_G30_Return_to_Home">G30 Trở về gốc</a><br/>
+<a href="#G31_Straight_Probe">G31 Thăm dò thẳng</a><br/>
+<a href="#G40,G41_&amp;_G42_Cutter_Comp">G40 Hủy bù bán kính dao</a><br/>
+<a href="#G40,G41_&amp;_G42_Cutter_Comp">G41/G42 Bù bán kính dao trái/phải</a><br/>
+<a href="#G43,G44_&amp;_G49_Tool_Length_Offsets">G43 Áp dụng bù chiều dài dao (dương)<br/>G49 Hủy bù chiều dài dao</a><br/>
+<a href="#G50_&amp;_G51_Scale_Factor">G50 Đặt lại tất cả hệ số tỉ lệ về 1.0<br/>G51 Đặt hệ số tỉ lệ dữ liệu trục</a><br/>
+<a href="#G52_Coordinate_System_Offset_">G52 Bù hệ tọa độ tạm thời</a><br/>
+<a href="#G53_Move_in_ABS_Coordinates">G53 Di chuyển trong hệ tọa độ tuyệt đối của máy</a><br/>
+<a href="#G54-G59_and_G59_P1-254_Work_Offsets">G54 Sử dụng bù gá số 1<br/>G55 Sử dụng bù gá số 2<br/>G56 Sử dụng bù gá số 3<br/>G57 Sử dụng bù gá số 4<br/>G58 Sử dụng bù gá số 5<br/>G59 Sử dụng bù gá số 6 / sử dụng số gá chung</a><br/>
+<a href="#G61_&amp;_G64_Path_Control_Mode">G61/G64 Chế độ dừng chính xác/Tốc độ không đổi</a><br/>
+<a href="#G68_&amp;_G69_Rotate_Coordinate_System">G68/G69 Xoay hệ tọa độ chương trình</a><br/>
+<a href="#G70_&amp;_G71_Units">G70/G71 Đơn vị Inch/Milimét</a><br/>
+<a href="#G73_High_Speed_Peck_Drill">G73 Chu trình đóng gói - khoan nhấp</a><br/>
+<a href="#G80_Cancel_Can_Cycle">G80 Hủy chế độ chuyển động</a> <br/>
+<a href="#G81_-_G89_Cannend_Cycles">G81 Chu trình đóng gói - khoan<br/>G82 Chu trình đóng gói - khoan có dừng chờ<br/>G83 Chu trình đóng gói - khoan nhấp<br/>G85/G86/G88/G89 Chu trình đóng gói - doa</a><br/>
+<a href="#G90_&amp;_G91_Distance_Mode">G90 Chế độ khoảng cách tuyệt đối</a><br/>
+<a href="#G90.1_&amp;_G91.1_Set_IJK_Arc_Mode">G90.1 Chế độ IJK tuyệt đối</a><br/>
+<a href="#G90_&amp;_G91_Distance_Mode">G91 Chế độ khoảng cách tương đối</a><br/>
+<a href="#G90.1_&amp;_G91.1_Set_IJK_Arc_Mode">G91.1 Chế độ IJK tương đối</a><br/>
+<a href="#G92,G92.1,G92.2_&amp;_G92.3_Offsets">G92 Bù tọa độ và đặt tham số<br/>G92.x Hủy G92, v.v.</a><br/>
+<a href="#G93_Inverse_Time">G93 Chế độ tiến dao thời gian nghịch đảo</a><br/>
+<a href="#G94_Units_Per_Minute">G94 Đơn vị trên phút</a><br/>
+<a href="#G98_&amp;_G99_Canned_Cycle_Return">G98 Chiều cao rút nhanh theo trục Z<br/>G99 Chiều cao rút nhanh theo R</a></h3>
+<p> </p>
+
+<p class="MsoBodyText"><b><span lang="VI"><font size="5">
+<a name="G00_Rapid_Move">G00 Di chuyển nhanh</a></font></span></b></p>
+<p class="MsoBodyText"><span lang="VI">(a)  Để di chuyển nhanh theo đường thẳng, lập trình</span><span lang="VI" style="font-family: Courier New"> G0 X~ Y~ Z~ A~ B~ C~</span><span lang="VI">, 
+trong đó tất cả các từ trục đều là tùy chọn, nhưng ít nhất phải có một trục được sử dụng. 
+G0 có thể được bỏ qua nếu chế độ chuyển động hiện tại là G0. Lệnh này sẽ tạo ra 
+chuyển động tuyến tính phối hợp đến điểm đích với tốc độ chạy không tải hiện tại 
+(hoặc chậm hơn nếu máy không thể đạt tốc độ đó). Dự kiến không có cắt gọt diễn ra khi lệnh G0 đang được thực thi.</span></p>
+<p class="MsoBodyText"><span lang="VI">(b) Nếu G16 đã được thực thi để đặt 
+gốc tọa độ cực, thì để di chuyển nhanh theo đường thẳng đến một điểm được mô tả bởi bán kính và góc</span><span class="GCodeCharCharCharChar"><span lang="VI"> G0 X~ Y~</span></span><span lang="VI">có thể được sử dụng.</span><span class="GCodeCharCharCharChar"><span lang="VI"> X~</span></span><span lang="VI">là bán kính của đường từ gốc tọa độ cực G16 và</span>
+<span class="GCodeCharCharCharChar"><span lang="VI">Y~</span></span><span lang="VI">là góc tính bằng độ, đo theo chiều ngược kim đồng hồ từ hướng 3 giờ 
+(tức là theo quy ước bốn góc phần tư thông thường).</span></p>
+<p class="MsoBodyText"><span lang="VI">Tọa độ của điểm hiện tại tại thời điểm thực thi G16 là gốc tọa độ cực.</span></p>
+<p class="MsoBodyText"><span lang="VI">Lỗi xảy ra nếu:</span></p>
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span style="font-style: normal; font-variant: normal; font-weight: normal; font-size: 7.0pt; font-family: Times New Roman">   
+</span></span><span lang="VI">tất cả các từ trục bị bỏ qua.</span></p>
+<p class="MsoBodyText"><span lang="VI">Nếu bù bán kính dao đang hoạt động, chuyển động sẽ khác so với trên; xem phần Bù bán kính dao. Nếu G53 
+được lập trình trên cùng một dòng, chuyển động cũng sẽ khác; xem phần Tọa độ tuyệt đối.</span></p>
+<p class="MsoBodyText"><span lang="VI"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+<p class="MsoBodyText"> </p>
+
+
+<h1><span lang="VI"><a name="G01_Linear_Move"><font size="5">G01 Di chuyển tuyến tính</font></a></span></h1>
+<p class="MsoBodyText"><span lang="VI">(a)   Để di chuyển tuyến tính với tốc độ tiến dao 
+(dù có cắt hay không), lập trình </span>
+<span lang="VI" style="font-family: Courier New">G1 X~ Y~ Z~ A~ B~ C~</span><span lang="VI">, 
+tất cả các từ trục đều là tùy chọn, ngoại trừ ít nhất một phải được sử dụng. 
+G1 là tùy chọn nếu chế độ chuyển động hiện tại là G1. Điều này sẽ tạo ra 
+chuyển động tuyến tính phối hợp đến điểm đích với tốc độ tiến dao hiện tại 
+(hoặc chậm hơn nếu máy không thể di chuyển nhanh như vậy). </span></p>
+<p class="MsoBodyText"><span lang="VI">(b) Nếu G16 đã được thực thi để thiết lập 
+gốc tọa độ cực, thì để di chuyển tuyến tính với tốc độ tiến dao đến một điểm 
+được mô tả bằng bán kính và góc </span><span class="GCodeCharCharCharChar"><span lang="VI">G0 X~ Y~</span></span><span lang="VI"> 
+có thể được sử dụng. </span><span class="GCodeCharCharCharChar"><span lang="VI">X~</span></span><span lang="VI"> 
+là bán kính của đường từ gốc tọa độ cực G16 và </span>
+<span class="GCodeCharCharCharChar"><span lang="VI">Y~</span></span><span lang="VI"> 
+là góc tính bằng độ được đo với giá trị tăng dần ngược chiều kim đồng hồ từ 
+hướng 3 giờ (theo quy ước bốn góc phần tư thông thường).</span></p>
+<p class="MsoBodyText"><span lang="VI">Tọa độ của điểm hiện tại khi thực thi G16 
+là gốc tọa độ cực.</span></p>
+<p class="MsoBodyText"><span lang="VI">Lỗi sẽ xảy ra nếu: </span></p>
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span style="font-style: normal; font-variant: normal; font-weight: normal; font-size: 7.0pt; font-family: Times New Roman">   
+</span></span><span lang="VI">tất cả các từ trục bị bỏ qua.</span></p>
+<p class="MsoBodyText"><span lang="VI">Nếu bù bán kính dao đang hoạt động, 
+chuyển động sẽ khác so với trên; xem Bù bán kính dao. Nếu G53 được lập trình 
+trên cùng một dòng, chuyển động cũng sẽ khác; xem Hệ tọa độ tuyệt đối.</span></p>
+<p class="MsoBodyText"><span lang="VI"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+<p class="MsoBodyText"> </p>
+<h1><span lang="VI"><a name="G02_&amp;_G03_Arc_Move"><font size="5">G02 &amp; G03 Di chuyển cung tròn</font></a></span></h1>
+<p class="MsoBodyText"><span lang="VI">Một cung tròn hoặc xoắn ốc được 
+xác định bằng lệnh G2 (cung theo chiều kim đồng hồ) hoặc G3 (cung ngược chiều kim đồng hồ). 
+Trục của cung tròn hoặc xoắn ốc phải song song với trục X, Y hoặc Z trong hệ tọa độ máy. 
+Trục (hoặc mặt phẳng vuông góc với trục) được chọn bằng G17 (trục Z, mặt phẳng XY), 
+G18 (trục Y, mặt phẳng XZ) hoặc G19 (trục X, mặt phẳng YZ). Nếu là cung tròn, 
+nó sẽ nằm trên một mặt phẳng song song với mặt phẳng đã chọn.</span></p>
+<p class="MsoBodyText"><span lang="VI">Nếu một dòng mã lệnh tạo ra cung tròn và 
+bao gồm chuyển động của trục quay, thì các trục quay sẽ quay với tốc độ không đổi 
+sao cho chuyển động quay bắt đầu và kết thúc đồng thời với chuyển động XYZ. 
+Các lệnh kiểu này hiếm khi được lập trình.</span></p>
+<p class="MsoBodyText"><span lang="VI">Nếu bù bán kính dao đang hoạt động, 
+chuyển động sẽ khác so với trên; xem Bù bán kính dao.</span></p>
+
+<span lang="VI" style="font-size: 11.0pt; font-family: Times New Roman">Có hai 
+định dạng được phép để xác định cung tròn. Chúng tôi gọi chúng là định dạng tâm 
+(center format) và định dạng bán kính (radius format). Trong cả hai định dạng, G2 hoặc G3 
+là tùy chọn nếu đó là chế độ chuyển động hiện tại.</span><h2>
+<span lang="VI" style="font-family: Times New Roman; font-size: 11pt">Định dạng tâm cung tròn</span></h2>
+<p class="MsoBodyText"><span lang="VI">Trong định dạng tâm, tọa độ điểm cuối của cung tròn 
+trên mặt phẳng được chọn sẽ được xác định cùng với độ lệch của tâm cung tròn 
+so với vị trí hiện tại. Trong định dạng này, điểm cuối của cung có thể trùng với điểm hiện tại. 
+Lỗi sẽ xảy ra nếu: </span></p>
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span style="font-style: normal; font-variant: normal; font-weight: normal; font-size: 7.0pt; font-family: Times New Roman">   
+</span></span><span lang="VI">khi cung tròn được chiếu lên mặt phẳng đã chọn, khoảng cách từ điểm hiện tại 
+đến tâm cung khác với khoảng cách từ điểm cuối đến tâm cung hơn 0.0002 inch 
+(nếu sử dụng đơn vị inch) hoặc 0.002 mm (nếu sử dụng đơn vị milimét).</span></p>
+<p class="MsoBodyText"><span lang="VI">Tâm cung được xác định bằng các giá trị I và J. Có hai cách giải thích chúng. 
+Cách thông thường là I và J đại diện cho vị trí tâm cung so với điểm hiện tại tại thời điểm bắt đầu cung. 
+Cách này đôi khi được gọi là <i>Chế độ IJ gia tăng (Incremental IJ mode)</i>.  
+Cách thứ hai là I và J chỉ định tọa độ tâm cung theo hệ tọa độ hiện tại. 
+Cách này thường được gọi là <i>Chế độ IJ tuyệt đối (Absolute IJ mode)</i>, nhưng nó có thể gây hiểu nhầm.  
+Chế độ IJ có thể được thiết lập thông qua menu **Configure > State...** trong phần cài đặt của Mach3.  
+Việc lựa chọn chế độ nhằm cung cấp khả năng tương thích với các bộ điều khiển thương mại. 
+Bạn có thể thấy rằng chế độ **IJ gia tăng** là lựa chọn tốt nhất. Trong chế độ **IJ tuyệt đối**, thông thường 
+cần sử dụng cả hai giá trị I và J, trừ khi tâm cung tình cờ nằm ngay tại gốc tọa độ.</span></p>
+<p class="MsoBodyText"><span lang="VI">Khi mặt phẳng XY được chọn, lập trình</span><span lang="VI" style="font-family: Courier New"> 
+G2 X~ Y~ Z~ A~ B~ C~ I~ J~</span><span lang="VI"> (hoặc sử dụng G3 thay vì G2).  
+Các tham số trục đều là tùy chọn, ngoại trừ ít nhất một trong hai giá trị X hoặc Y phải được sử dụng.  
+I và J là độ lệch của tâm cung so với vị trí hiện tại, tùy thuộc vào chế độ IJ (hướng X và Y tương ứng).  
+I và J là tùy chọn nhưng ít nhất một trong hai giá trị phải được sử dụng.  
+Lỗi sẽ xảy ra nếu:</span></p>
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span 
+style="font-style: normal; font-variant: normal; font-weight: normal; font-size: 7.0pt; 
+font-family: Times New Roman">    </span></span><span lang="VI">X và Y đều bị bỏ qua.</span></p>
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span 
+style="font-style: normal; font-variant: normal; font-weight: normal; font-size: 7.0pt; 
+font-family: Times New Roman">    </span></span><span lang="VI">I và J đều bị bỏ qua.</span></p>
+<p class="MsoBodyText"><span lang="VI">Khi mặt phẳng XZ được chọn, lập trình </span>
+<span lang="VI" style="font-family: Courier New">G2 X~ Y~ Z~ A~ B~ C~ I~ K~</span><span lang="VI"> 
+(hoặc sử dụng G3 thay cho G2). Các tham số trục đều là tùy chọn, nhưng ít nhất 
+một trong hai giá trị X hoặc Z phải được sử dụng. I và K là độ lệch từ vị trí 
+hiện tại hoặc tọa độ - tùy thuộc vào chế độ IJ (hướng X và Z tương ứng) của 
+tâm cung. I và K là tùy chọn, nhưng ít nhất một trong hai phải được sử dụng.  
+Lỗi sẽ xảy ra nếu: </span></p>
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span 
+style="font-style: normal; font-variant: normal; font-weight: normal; font-size: 7.0pt; 
+font-family: Times New Roman">    </span></span><span lang="VI">X và Z đều bị bỏ qua.</span></p>
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span 
+style="font-style: normal; font-variant: normal; font-weight: normal; font-size: 7.0pt; 
+font-family: Times New Roman">    </span></span><span lang="VI">I và K đều bị bỏ qua.</span></p>
+<p class="MsoBodyText"><span lang="VI">Khi mặt phẳng YZ được chọn, lập trình </span>
+<span lang="VI" style="font-family: Courier New">G2 X~ Y~ Z~ A~ B~ C~ J~ K~</span><span lang="VI"> 
+(hoặc sử dụng G3 thay cho G2). Các tham số trục đều là tùy chọn, nhưng ít nhất 
+một trong hai giá trị Y hoặc Z phải được sử dụng. J và K là độ lệch từ vị trí 
+hiện tại hoặc tọa độ - tùy thuộc vào chế độ IJ (hướng Y và Z tương ứng) của 
+tâm cung. J và K là tùy chọn, nhưng ít nhất một trong hai phải được sử dụng.  
+Lỗi sẽ xảy ra nếu: </span></p>
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span 
+style="font-style: normal; font-variant: normal; font-weight: normal; font-size: 7.0pt; 
+font-family: Times New Roman">    </span></span><span lang="VI">Y và Z đều bị bỏ qua.</span></p>
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span 
+style="font-style: normal; font-variant: normal; font-weight: normal; font-size: 7.0pt; 
+font-family: Times New Roman">    </span></span><span lang="VI">J và K đều bị bỏ qua.</span></p>
+<p class="MsoBodyText"><span lang="VI">Dưới đây là một ví dụ về lệnh sử dụng định dạng tâm cung  
+để phay một cung trong chế độ IJ gia tăng:</span></p>
+<p class="MsoBodyText"><span lang="VI"> </span><span lang="VI" style="font-family: Courier New">
+G17 G2 X10 Y16 I3 J4 Z9</span><span lang="VI"> </span></p>
+<p class="MsoBodyText"><span lang="VI">Điều này có nghĩa là tạo một cung tròn 
+hoặc xoắn ốc theo chiều kim đồng hồ (nhìn từ phía trục Z dương), với trục cung 
+song song với trục Z, kết thúc tại tọa độ X=10, Y=16, Z=9.  
+Tâm cung lệch về hướng X 3 đơn vị so với vị trí X hiện tại  
+và lệch về hướng Y 4 đơn vị so với vị trí Y hiện tại.  
+Nếu tọa độ ban đầu là X=7, Y=7, thì tâm cung sẽ là X=10, Y=11.  
+Nếu giá trị ban đầu của Z là 9, đây là một cung tròn; nếu khác 9, đó là một 
+đường xoắn ốc. Bán kính cung này là 5. </span></p>
+<p class="MsoBodyText"><span lang="VI">Lệnh trên trong chế độ IJ tuyệt đối sẽ là:</span></p>
+<p class="MsoBodyText"><span lang="VI" style="font-family: Courier New">
+G17 G2 X10 Y16 I10 J11 Z9</span><span lang="VI"> </span></p>
+<p class="MsoBodyText"><span lang="VI">Trong định dạng tâm cung, bán kính cung không được chỉ định 
+trực tiếp nhưng có thể dễ dàng tính toán từ khoảng cách giữa tâm cung và điểm 
+hiện tại hoặc điểm cuối của cung.</span></p>
+<p class="MsoBodyText"><span lang="VI"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+<p class="MsoBodyText"> </p>
+<h1><span lang="VI"><a name="G4_Dwell_"><font size="5">G4 Dừng tạm thời</font></a></span></h1>
+<p class="MsoBodyText"><span lang="VI">Để thực hiện lệnh dừng tạm thời, lập trình </span>
+<span lang="VI" style="font-family: Courier New">G4 P~</span><span lang="VI">.  
+Lệnh này sẽ giữ nguyên vị trí của các trục trong khoảng thời gian tính bằng giây hoặc  
+mili-giây, tùy theo giá trị P. Đơn vị thời gian sử dụng được thiết lập trong hộp thoại  
+**Config > Logic**. Ví dụ, nếu đơn vị được đặt là giây, lệnh **G4 P0.5** sẽ dừng trong 0.5 giây.  
+Lỗi sẽ xảy ra nếu: </span></p>
+
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span 
+style="font-style: normal; font-variant: normal; font-weight: normal; font-size: 7.0pt; 
+font-family: Times New Roman">    </span></span><span lang="VI">Giá trị P là số âm.</span></p>
+<p class="IndentBulletBody"><span lang="VI"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+<p class="IndentBulletBody"> </p>
+<h1><span lang="VI"><font size="5">
+<a name="G10_Tool_Offset_and_Work_Offset_Tables">G10 Bảng bù dao và bù gốc tọa độ</a></font></span></h1>
+<p class="MsoBodyText"><span lang="VI">Để đặt giá trị bù của dao, lập trình <br/>
+</span><span lang="VI" style="font-family: Courier New">G10 L1 P~ X~ Z~</span><span lang="VI"> 
+A~, trong đó giá trị P phải là một số nguyên trong khoảng từ 0 đến 255 - số hiệu dao.  
+Các giá trị bù của dao được chỉ định bởi số P sẽ được đặt lại theo giá trị cung cấp.  
+Giá trị A sẽ đặt lại bán kính mũi dao. Chỉ những giá trị nào có chứa ký tự trục trên dòng lệnh  
+mới được đặt lại. Đường kính dao không thể được đặt bằng cách này.</span></p>
+<p class="MsoBodyText"><span lang="VI">Để đặt giá trị tọa độ gốc của hệ tọa độ gá đặt, lập trình <br/>
+</span><span lang="VI" style="font-family: Courier New">G10 L2 P~ X~ Y~ Z~ A~ B~ C~</span><span lang="VI">,  
+trong đó giá trị P phải là một số nguyên trong khoảng từ 1 đến 255 - số hiệu gá đặt  
+(các giá trị từ 1 đến 6 tương ứng với G54 đến G59) và tất cả các giá trị trục là tùy chọn.  
+Tọa độ gốc của hệ tọa độ được xác định bởi số P sẽ được đặt lại theo giá trị cung cấp  
+(dựa trên hệ tọa độ tuyệt đối). Chỉ những tọa độ nào có chứa ký tự trục trên dòng lệnh mới được đặt lại.</span></p>
+<p class="MsoBodyText"><span lang="VI">Lỗi sẽ xảy ra nếu: </span></p>
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span 
+style='font:7.0pt "Times New Roman"'>    </span></span><span lang="VI">Giá trị P không phải là số nguyên trong khoảng từ 0 đến 255.</span></p>
+<p class="MsoBodyText"><span lang="VI">Nếu bù gốc tọa độ (do G92 hoặc G92.3 tạo ra)  
+đang có hiệu lực trước khi G10 được sử dụng, chúng vẫn sẽ có hiệu lực sau đó.</span></p>
+<p class="MsoBodyText"><span lang="VI">Hệ tọa độ có gốc được thiết lập bởi lệnh G10  
+có thể đang hoạt động hoặc không tại thời điểm G10 được thực thi.</span></p>
+<p class="MsoBodyText"><span lang="VI">Các giá trị đã đặt sẽ không được lưu vĩnh viễn  
+trừ khi bảng dao hoặc bảng gá đặt được lưu lại bằng các nút trên màn hình Bảng.</span></p>
+<span lang="VI" style="font-size: 11.0pt; font-family: Times New Roman">Ví dụ:</span>
+<span lang="VI" style="font-size: 11.0pt; font-family: Courier New">G10 L2 P1 X3.5 Y17.2</span>
+<span lang="VI" style="font-size: 11.0pt; font-family: Times New Roman">  
+đặt gốc hệ tọa độ đầu tiên (hệ tọa độ được chọn bởi G54) tại điểm X=3.5, Y=17.2  
+(trong hệ tọa độ tuyệt đối). Giá trị Z của gốc (cùng với các tọa độ cho trục quay, nếu có)  
+sẽ giữ nguyên giá trị trước khi dòng lệnh này được thực thi.</span><p>
+<span lang="VI"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+<p class="IndentBulletBody"> </p>
+<h1><span lang="VI"><font size="5">
+<a name="G12_&amp;_G13_CW/CCW_Circular_Pocket">G12 &amp; G13 Gia công túi tròn CW/CCW</a></font></span></h1>
+<p class="MsoBodyText"><span lang="VI">Các lệnh gia công túi tròn này là một dạng  
+chu trình gia công có sẵn (canned cycle) có thể được sử dụng để tạo một lỗ tròn  
+lớn hơn đường kính dao hoặc sử dụng với dao phù hợp (như dao rãnh chữ T)  
+để cắt các rãnh bên trong cho vòng đệm "O" hoặc các ứng dụng tương tự.</span></p>
+
+<p class="MsoBodyText"><span lang="VI">Lập trình </span>
+<span lang="VI" style="font-family: Courier New">G12 I~</span><span lang="VI"> 
+để di chuyển theo chiều kim đồng hồ và </span>
+<span lang="VI" style="font-family: Courier New">G13 I~</span><span lang="VI"> 
+để di chuyển ngược chiều kim đồng hồ.</span></p>
+<p class="MsoBodyText"><span lang="VI">Dao sẽ di chuyển theo hướng X với giá trị  
+I được chỉ định, sau đó cắt một vòng tròn theo hướng đã chọn, với tọa độ X và Y  
+ban đầu làm tâm. Sau khi cắt xong, dao sẽ trở lại vị trí trung tâm.</span></p>
+<p class="MsoBodyText"><span lang="VI">Lệnh này sẽ không xác định nếu mặt phẳng hiện tại không phải là XY.</span></p>
+<p class="MsoBodyText"><span lang="VI"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+
+<h1><span lang="VI"><font size="5">
+<a name="G15_&amp;_G16_Exit_and_Enter_Polar_Mode_">G15 &amp; G16 Thoát và vào chế độ tọa độ cực</a></font></span></h1>
+<p class="MsoBodyText"><span lang="VI">Lệnh G0 và G1 trên mặt phẳng X/Y có thể sử dụng tọa độ  
+dưới dạng bán kính và góc, tính từ một điểm gốc tạm thời. Lập trình </span>
+<span class="GCodeCharCharCharChar"><span lang="VI">G16</span></span><span lang="VI">  
+để vào chế độ này. Tọa độ hiện tại của điểm điều khiển sẽ trở thành gốc tọa độ cực.</span></p>
+<p class="MsoBodyText"><span lang="VI">Lập trình </span>
+<span class="GCodeCharCharCharChar"><span lang="VI">G15</span></span><span lang="VI">  
+để quay lại hệ tọa độ Descartes thông thường.</span></p>
+
+<p class="GCodeCharCharChar"><b>
+<span lang="VI" style="font-family: Times New Roman">Lưu ý:</span></b></p>
+<p class="GCodeCharCharChar">
+<span lang="VI" style="font-family: Times New Roman">(1) Khi G16 đang hoạt động, không được sử dụng  
+các lệnh di chuyển X hoặc Y khác ngoài G0 hoặc G1.</span></p>
+<p class="GCodeCharCharChar">
+<span lang="VI" style="font-family: Times New Roman">(2) G16 trong Mach3 khác với phiên bản của Fanuc,  
+vì nó sử dụng tọa độ hiện tại làm tâm tọa độ cực. Trong Fanuc, cần phải thay đổi gốc tọa độ  
+để đạt được kết quả mong muốn cho bất kỳ đường tròn nào không có tâm tại (0,0).</span></p>
+<p class="MsoBodyText"><span lang="VI"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+
+<h1><span lang="VI"><font size="5">
+<a name="G17,G18_&amp;_G19_Plane_Selection">G17, G18 &amp; G19 Chọn mặt phẳng làm việc</a></font></span></h1>
+<p class="MsoBodyText"><span lang="VI">Lập trình G17 để chọn mặt phẳng XY,  
+G18 để chọn mặt phẳng XZ hoặc G19 để chọn mặt phẳng YZ.  
+Ảnh hưởng của việc chọn mặt phẳng được mô tả trong các lệnh G2/G3 và các chu trình gia công có sẵn.</span></p>
+<p class="MsoBodyText"><span lang="VI"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+
+<h1><span lang="VI"><font size="5"><a name="G20_&amp;_G21_Unit_Selection">G20 
+&amp; G21 Chọn đơn vị đo</a></font></span></h1>
+<p class="MsoBodyText"><span lang="VI">Lập trình G20 để sử dụng đơn vị inch.  
+Lập trình G21 để sử dụng đơn vị milimét.</span></p>
+<span lang="VI" style="font-size: 11.0pt; font-family: Times New Roman">
+Thông thường, nên lập trình G20 hoặc G21 gần đầu chương trình trước khi có bất kỳ chuyển động nào xảy ra  
+và không sử dụng chúng ở bất kỳ vị trí nào khác trong chương trình.  
+Người dùng cần đảm bảo tất cả các giá trị số đều phù hợp với đơn vị đo hiện tại.  
+Xem thêm G70/G71, chúng có cùng chức năng.</span>
+<p><span lang="VI"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+
+<h2><span lang="VI"><a name="G28_&amp;_G30_Return_to_Home">G28 &amp; G30 Trở về vị trí gốc</a></span></h2>
+<p class="MsoBodyText"><span lang="VI">Vị trí gốc được xác định bởi các tham số 5161-5166.  
+Các giá trị tham số này được thiết lập theo hệ tọa độ tuyệt đối nhưng không có đơn vị đo cụ thể.</span></p>
+<p class="MsoBodyText"><span lang="VI">Để trở về vị trí gốc thông qua một điểm trung gian, lập trình:<br/>
+</span><span lang="VI" style="font-family: Courier New">G28 X~ Y~ Z~ A~ B~ C~</span>
+<span lang="VI">(hoặc sử dụng G30). Các giá trị trục đều là tùy chọn.  
+Đường đi sẽ bao gồm một di chuyển nhanh từ vị trí hiện tại đến vị trí trung gian được lập trình,  
+sau đó là một di chuyển nhanh về vị trí gốc.  
+Nếu không có trục nào được lập trình, điểm trung gian sẽ là vị trí hiện tại,  
+nên chỉ có một lần di chuyển.  
+Lưu ý: Không nên đặt G28/G30 trên cùng một dòng với G90 hoặc G91.</span></p>
+<p class="MsoBodyText"><span lang="VI"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+
+<h2><span lang="VI"><a name="G28.1_Reference_Axis">G28.1 Xác định lại trục tham chiếu</a></span></h2>
+<p class="MsoBodyText"><span lang="VI">Lập trình </span>
+<span lang="VI" style="font-family: Courier New">G28.1 X~ Y~ Z~ A~ B~ C~</span>
+<span lang="VI"> để xác định lại trục tham chiếu.  
+Các trục sẽ di chuyển với tốc độ hiện tại về phía công tắc giới hạn gốc,  
+được xác định trong phần Cấu hình (Configuration). Khi tọa độ máy tuyệt đối đạt đến giá trị  
+được lập trình, tốc độ sẽ giảm xuống theo giá trị được thiết lập trong **Configure > Config Referencing**.  
+Miễn là vị trí tuyệt đối hiện tại là chính xác, máy sẽ dừng mềm lên công tắc tham chiếu.  
+Lưu ý: Không nên đặt G28.1 trên cùng một dòng với G90 hoặc G91.</span></p>
+<p class="MsoBodyText"><span lang="VI"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+
+<h2><span lang="VI"><a name="G31_Straight_Probe">G31 Thăm dò thẳng</a></span></h2>
+<p class="MsoBodyText"><span lang="VI">Lập trình </span>
+<span lang="VI" style="font-family: Courier New">G31 X~ Y~ Z~ A~ B~ C~</span>
+<span lang="VI"> để thực hiện thao tác thăm dò thẳng.  
+Các giá trị trục quay được phép, nhưng tốt hơn là không sử dụng chúng.  
+Nếu sử dụng trục quay, các giá trị phải giống với vị trí hiện tại  
+để tránh làm di chuyển trục quay.  
+Các giá trị trục tuyến tính là tùy chọn, nhưng ít nhất một giá trị phải được sử dụng.  
+Dụng cụ trong trục chính phải là đầu dò.</span></p>
+
+<p class="MsoBodyText"><span lang="VI">Lỗi sẽ xảy ra nếu:</span></p>
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span 
+style='font:7.0pt "Times New Roman"'>    </span></span><span lang="VI">Khoảng cách từ vị trí hiện tại  
+đến điểm được lập trình nhỏ hơn 0.254 mm hoặc 0.01 inch.</span></p>
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span 
+style='font:7.0pt "Times New Roman"'>    </span></span><span lang="VI">G31 được sử dụng trong chế độ tốc độ  
+cấp dao theo thời gian nghịch đảo.</span></p>
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span 
+style='font:7.0pt "Times New Roman"'>    </span></span><span lang="VI">Bất kỳ trục quay nào được lệnh di chuyển.</span></p>
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span 
+style='font:7.0pt "Times New Roman"'>    </span></span><span lang="VI">Không có lệnh di chuyển theo trục X, Y hoặc Z.</span></p>
+
+<p class="MsoBodyText"><span lang="VI">Khi lệnh này được thực thi, máy sẽ di chuyển điểm điều khiển  
+(điểm cuối của đầu dò) theo đường thẳng với tốc độ cấp dao hiện tại về phía điểm được lập trình.  
+Nếu đầu dò phát hiện va chạm, nó sẽ được rút nhẹ lại khỏi điểm chạm khi lệnh kết thúc.  
+Nếu đầu dò không phát hiện va chạm ngay cả khi vượt quá điểm được lập trình một chút,  
+máy sẽ báo lỗi.</span></p>
+
+<p class="MsoBodyText"><span lang="VI">Sau khi thăm dò thành công, các thông số từ 2000 đến 2005  
+sẽ được thiết lập thành tọa độ của điểm chạm. Đồng thời, một bộ ba tọa độ X, Y và Z  
+sẽ được ghi vào tệp kết quả nếu tệp này đã được mở bằng macro </span>
+<span class="GCodeLeftChar"><span lang="VI">M40</span></span>
+<span lang="VI"> hoặc hàm </span><span class="GCodeLeftChar"><span lang="VI">OpenDigFile()</span></span><span lang="VI">.</span></p>
+
+<h4><span lang="VI">Lệnh Thăm Dò Thẳng</span></h4>
+<p class="MsoBodyText"><span lang="VI">Sử dụng lệnh thăm dò thẳng, nếu thân đầu dò  
+được giữ song song với trục Z (tức là không có trục quay nào bị lệch)  
+và bù chiều dài dao của đầu dò được áp dụng, đảm bảo rằng điểm điều khiển nằm ở đầu mũi dò:</span></p>
+<p class="BulletBody"><span lang="VI" style='font:7.0pt "Times New Roman"'>                          </span>
+<span lang="VI">Không cần thông tin bổ sung về đầu dò, có thể kiểm tra độ song song  
+của một mặt phẳng của chi tiết với mặt phẳng XY.</span></p>
+<p class="BulletBody"><span lang="VI" style='font:7.0pt "Times New Roman"'>                          </span>
+<span lang="VI">Nếu biết bán kính mũi dò xấp xỉ, có thể kiểm tra độ song song  
+của một mặt phẳng của chi tiết với mặt phẳng YZ hoặc XZ.</span></p>
+<p class="BulletBody"><span lang="VI" style='font:7.0pt "Times New Roman"'>                          </span>
+<span lang="VI">Nếu biết thân đầu dò thẳng hàng với trục Z và bán kính mũi dò xấp xỉ,  
+có thể xác định tâm của một lỗ tròn.</span></p>
+<p class="BulletBody"><span lang="VI" style='font:7.0pt "Times New Roman"'>                          </span>
+<span lang="VI">Nếu biết thân đầu dò thẳng hàng với trục Z và bán kính mũi dò chính xác,  
+có thể sử dụng lệnh thăm dò thẳng để xác định đường kính của một lỗ tròn.</span></p>
+
+<p class="MsoBodyText"><span lang="VI">Nếu không thể căn chỉnh thân đầu dò một cách chính xác,  
+nên biết bán kính hiệu dụng của mũi dò theo ít nhất bốn hướng: +X, -X, +Y và -Y.  
+Các giá trị này có thể được lưu trữ trong các thông số, thông qua tệp tham số hoặc  
+được thiết lập trong một chương trình Mach3.</span></p>
+
+<p class="MsoBodyText"><span lang="VI">Việc sử dụng đầu dò khi các trục quay không được đặt về 0  
+cũng có thể thực hiện được, nhưng sẽ phức tạp hơn so với khi các trục quay ở vị trí 0.  
+Vấn đề này không được đề cập chi tiết ở đây.</span></p>
+
+<h4><span lang="VI">Mã G-Code Mẫu</span></h4>
+<p class="MsoBodyText"><span lang="VI">Dưới đây là mã G-code để tìm tâm và đường kính của một lỗ tròn.  
+Để kết quả chính xác, thân đầu dò phải được căn chỉnh tốt với trục Z,  
+mặt cắt ngang của mũi dò tại điểm rộng nhất phải là hình tròn chính xác,  
+và bán kính mũi dò phải được biết chính xác.  
+Nếu bán kính mũi dò chỉ được biết xấp xỉ (nhưng các điều kiện khác vẫn đúng),  
+tâm lỗ sẽ được xác định chính xác nhưng đường kính lỗ có thể không chính xác.</span></p>
+<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" id="table1" style="border-collapse: collapse; margin-left: 40.85pt">
+<tr style="height: 368.2pt">
+<td style="width:425.25pt;padding:0in 5.4pt 0in 5.4pt; height:368.2pt" valign="top" width="567">
+<p class="MsoNormal">
+<span lang="VI" style="font-size: 9.0pt; font-family: Courier New">
+		N010 (thăm dò để tìm tâm và đường kính của lỗ tròn) </span></p>
+<p class="MsoNormal">
+<span lang="VI" style="font-size: 9.0pt; font-family: Courier New">
+		N020 (Chương trình này sẽ không chạy theo đúng cách nếu để nguyên. Bạn cần) </span></p>
+<p class="MsoNormal">
+<span lang="VI" style="font-size: 9.0pt; font-family: Courier New">
+		N030 (chèn các giá trị số thay thế cho &lt;mô tả của số&gt;.) </span></p>
+<p class="MsoNormal">
+<span lang="VI" style="font-size: 9.0pt; font-family: Courier New">
+		N040 (Xóa các dòng N020, N030 và N040 sau khi đã nhập số.) </span></p>
+<p class="MsoNormal">
+<span lang="VI" style="font-size: 9.0pt; font-family: Courier New">
+		N050 G0 Z &lt;Giá trị Z của vị trí nâng dao&gt; F &lt;tốc độ chạy dao&gt; </span></p>
+<p class="MsoNormal">
+<span lang="VI" style="font-size: 9.0pt; font-family: Courier New">
+		N060 #1001=&lt;Giá trị X danh nghĩa của tâm lỗ&gt; </span></p>
+<p class="MsoNormal">
+<span lang="VI" style="font-size: 9.0pt; font-family: Courier New">
+		N070 #1002=&lt;Giá trị Y danh nghĩa của tâm lỗ&gt; </span></p>
+<p class="MsoNormal">
+<span lang="VI" style="font-size: 9.0pt; font-family: Courier New">
+		N080 #1003=&lt;một giá trị Z bên trong lỗ&gt; </span></p>
+<p class="MsoNormal">
+<span lang="VI" style="font-size: 9.0pt; font-family: Courier New">
+		N090 #1004=&lt;bán kính đầu dò&gt; </span></p>
+<p class="MsoNormal">
+<span lang="VI" style="font-size: 9.0pt; font-family: Courier New">
+		N100 #1005=[&lt;đường kính danh nghĩa của lỗ&gt;/2.0 - #1004] </span></p>
+<p class="MsoNormal">
+<span lang="VI" style="font-size: 9.0pt; font-family: Courier New">
+		N110 G0 X#1001 Y#1002 (di chuyển lên phía trên tâm lỗ danh nghĩa) </span></p>
+<p class="MsoNormal">
+<span lang="VI" style="font-size: 9.0pt; font-family: Courier New">
+		N120 G0 Z#1003 (di chuyển vào trong lỗ - để an toàn, thay G0 bằng G1 tại đây) </span></p>
+<p class="MsoNormal">
+<span lang="VI" style="font-size: 9.0pt; font-family: Courier New">
+		N130 G31 X[#1001 + #1005] (thăm dò cạnh +X của lỗ) </span></p>
+<p class="MsoNormal">
+<span lang="VI" style="font-size: 9.0pt; font-family: Courier New">
+		N140 #1011=#2000 (lưu kết quả) </span></p>
+<p class="MsoNormal">
+<span lang="VI" style="font-size: 9.0pt; font-family: Courier New">
+		N150 G0 X#1001 Y#1002 (quay lại tâm lỗ) </span></p>
+<p class="MsoNormal">
+<span lang="VI" style="font-size: 9.0pt; font-family: Courier New">
+		N160 G31 X[#1001 - #1005] (thăm dò cạnh -X của lỗ) </span></p>
+<p class="MsoNormal">
+<span lang="VI" style="font-size: 9.0pt; font-family: Courier New">
+		N170 #1021=[[#1011 + #2000] / 2.0] (tìm giá trị X khá chính xác của tâm lỗ) </span></p>
+<p class="MsoNormal">
+<span lang="VI" style="font-size: 9.0pt; font-family: Courier New">
+		N180 G0 X#1021 Y#1002 (quay lại tâm lỗ) </span></p>
+<p class="MsoNormal">
+<span lang="VI" style="font-size: 9.0pt; font-family: Courier New">
+		N190 G31 Y[#1002 + #1005] (thăm dò cạnh +Y của lỗ) </span></p>
+<p class="MsoNormal">
+<span lang="VI" style="font-size: 9.0pt; font-family: Courier New">
+		N200 #1012=#2001 (lưu kết quả) </span></p>
+<p class="MsoNormal">
+<span lang="VI" style="font-size: 9.0pt; font-family: Courier New">
+		N210 G0 X#1021 Y#1002 (quay lại tâm lỗ) </span></p>
+<p class="MsoNormal">
+<span lang="VI" style="font-size: 9.0pt; font-family: Courier New">
+		N220 G31 Y[#1002 - #1005] (thăm dò cạnh -Y của lỗ) </span></p>
+<p class="MsoNormal">
+<span lang="VI" style="font-size: 9.0pt; font-family: Courier New">
+		N230 #1022=[[#1012 + #2001] / 2.0] (tìm giá trị Y rất chính xác của tâm lỗ) </span></p>
+<p class="MsoNormal">
+<span lang="VI" style="font-size: 9.0pt; font-family: Courier New">
+		N240 #1014=[#1012 - #2001 + [2 * #1004]] (tìm đường kính lỗ theo hướng Y) </span></p>
+<p class="MsoNormal">
+<span lang="VI" style="font-size: 9.0pt; font-family: Courier New">
+		N320 #1034=[[#1014 + #1024] / 2.0] (tìm đường kính trung bình của lỗ) </span></p>
+<p class="MsoNormal">
+<span lang="VI" style="font-size: 9.0pt; font-family: Courier New">
+		N330 #1035=[#1024 - #1014] (tìm độ chênh lệch giữa hai đường kính lỗ) </span></p>
+<p class="MsoNormal">
+<span lang="VI" style="font-size: 9.0pt; font-family: Courier New">
+		N340 G0 X#1041 Y#1022 (quay lại tâm lỗ) </span></p>
+<p class="MsoNormal">
+<span lang="VI" style="font-size: 9.0pt; font-family: Courier New">
+		N350 M2 (kết thúc chương trình) </span></p></td>
+</tr>
+<tr style="height: 13.6pt">
+<td style="width:425.25pt;padding:0in 5.4pt 0in 5.4pt;
+  height:13.6pt" valign="top" width="567">
+<p align="center" class="MsoCaption" style="text-align:center">
+<span lang="VI">Hình 10.5 - Mã G-Code để thăm dò lỗ</span></p></td>
+</tr>
+</table>
+<p class="MsoBodyText"><span lang="VI">Trong hình 10.5, một mục nhập có dạng 
+&lt;mô tả số&gt; cần được thay thế bằng một giá trị số thực tế phù hợp với mô tả. 
+Sau khi đoạn mã này được thực thi, giá trị X của tâm sẽ nằm trong tham số 1041, 
+giá trị Y của tâm trong tham số 1022 và đường kính trong tham số 1034. Ngoài ra, 
+đường kính song song với trục X sẽ nằm trong tham số 1024, đường kính song song 
+với trục Y trong tham số 1014, và độ chênh lệch (chỉ báo độ tròn) trong tham số 1035. 
+Mũi dò sẽ nằm trong lỗ tại tâm XY của lỗ.</span></p>
+
+<p class="MsoBodyText"><span lang="VI">Ví dụ này không bao gồm lệnh thay đổi dao để 
+đặt đầu dò vào trục chính. Nếu cần, hãy thêm lệnh thay đổi dao vào đầu chương trình.</span></p>
+
+<p class="MsoBodyText"><span lang="vi"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+
+<p class="MsoBodyText"> </p>
+
+<h2><span lang="vi"><a name="G40,G41_&amp;_G42_Cutter_Comp">Bù dao G40, G41 &amp; G42</a></span></h2>
+
+<p class="MsoBodyText"><span lang="VI">Để tắt bù bán kính dao, lập trình </span>
+<span lang="VI" style="font-family: Courier New">G40</span><span lang="VI">. 
+Có thể tắt bù dao ngay cả khi nó đã bị tắt.</span></p>
+
+<p class="MsoBodyText"><span lang="VI">Bù bán kính dao chỉ có thể được thực hiện nếu mặt phẳng XY đang hoạt động.</span></p>
+
+<p class="MsoBodyText"><span lang="VI">Để bật bù bán kính dao bên trái (tức là dao nằm bên trái đường chạy dao khi bán kính dương), lập trình </span>
+<span lang="VI" style="font-family: Courier New">G41 D~</span><span lang="VI">.  
+Để bật bù bán kính dao bên phải (tức là dao nằm bên phải đường chạy dao khi bán kính dương), lập trình </span>
+<span lang="VI" style="font-family: Courier New">G42 D~</span><span lang="VI">.  
+Tham số D là tùy chọn; nếu không có D, bán kính dao hiện tại trong trục chính sẽ được sử dụng. 
+Nếu sử dụng, số D thường là số vị trí của dao trong băng dao, mặc dù điều này không bắt buộc. 
+Có thể đặt giá trị D bằng 0; khi đó, bán kính sẽ là 0.</span></p>
+
+<p class="MsoBodyText"><span lang="VI">G41 và G42 có thể đi kèm với một giá trị P. 
+Điều này sẽ ghi đè giá trị đường kính dao (nếu có) trong bảng dao hiện tại.</span></p>
+<p class="MsoBodyText"><span lang="VI">Đây là lỗi nếu:</span></p>
+
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span style='font:7.0pt "Times New Roman"'>    </span></span><span lang="VI">số D không phải là số nguyên, là số âm hoặc lớn hơn số vị trí trong băng dao,</span></p>
+
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span style='font:7.0pt "Times New Roman"'>    </span></span><span lang="VI">mặt phẳng XY không được kích hoạt,</span></p>
+
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span style='font:7.0pt "Times New Roman"'>    </span></span><span lang="VI">lệnh bật bù bán kính dao được thực hiện trong khi nó đã được bật.</span></p>
+
+<span lang="VI" style="font-size: 11.0pt; font-family: Times New Roman">Hành vi của hệ thống gia công khi bù bán kính dao được kích hoạt được mô tả trong chương về Bù Dao. Lưu ý tầm quan trọng của việc lập trình các đường vào và ra hợp lệ.</span>
+
+<p><span lang="VI"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+
+<h2><span lang="VI"><a name="G43,G44_&amp;_G49_Tool_Length_Offsets">G43, G44 &amp; G49 Bù Chiều Dài Dao</a></span></h2>
+
+<p class="MsoBodyText"><span lang="VI">Để sử dụng bù chiều dài dao, lập trình </span><span lang="VI" style="font-family: Courier New">G43 H~</span><span lang="VI">, trong đó số H là chỉ mục mong muốn trong bảng dao. Tất cả các giá trị trong bảng này được mong đợi là số dương. Số H nên, nhưng không bắt buộc, trùng với vị trí của dao trong băng dao. Nếu số H là 0 hoặc bị bỏ qua, giá trị bù sẽ là 0.</span></p>
+
+<p class="MsoBodyText"><span lang="VI">G44 được cung cấp để tương thích với hệ thống có giá trị bù âm trong bảng dao.</span></p>
+
+<p class="MsoBodyText"><span lang="VI">Đây là lỗi nếu:</span></p>
+
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span style='font:7.0pt "Times New Roman"'>    </span></span><span lang="VI">số H không phải số nguyên, là số âm hoặc lớn hơn số vị trí trong băng dao.</span></p>
+
+<p class="MsoBodyText"><span lang="VI">Để không sử dụng bù chiều dài dao, lập trình </span><span lang="VI" style="font-family: Courier New">G49</span></p>
+
+<span lang="VI" style="font-size: 11.0pt; font-family: Times New Roman">Có thể lập trình sử dụng cùng một giá trị bù đã được kích hoạt trước đó hoặc lập trình không sử dụng bù chiều dài dao nếu hiện tại không có bù nào đang hoạt động.</span>
+
+<p><span lang="VI"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+
+<h2><span lang="VI"><a name="G50_&amp;_G51_Scale_Factor">G50 &amp; G51 Hệ Số Tỷ Lệ</a></span></h2>
+
+<p class="MsoBodyText"><span lang="VI">Để đặt hệ số tỷ lệ áp dụng cho các từ X, Y, Z, A, B, C, I &amp; J trước khi sử dụng, lập trình </span><span lang="VI" style="font-family: Courier New">G51 X~ Y~ Z~ A~ B~ C~</span><span lang="VI">, trong đó các giá trị X, Y, Z,... là hệ số tỷ lệ cho từng trục. Các giá trị này không bị thay đổi theo tỷ lệ.</span></p>
+
+<p class="MsoBodyText"><span lang="VI">Không được phép sử dụng hệ số tỷ lệ không đồng đều để tạo cung elip với G2 hoặc G3.</span></p>
+
+<p class="MsoBodyText"><span lang="VI">Để đặt lại hệ số tỷ lệ của tất cả các trục về 1.0, lập trình </span><span lang="VI" style="font-family: Courier New">G50</span></p>
+
+<p><span lang="VI"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+
+<h2><span lang="VI"><a name="G52_Coordinate_System_Offset_">G52 Dịch Chuyển Hệ Tọa Độ</a></span></h2>
+
+<p class="MsoBodyTextIndent"><span lang="VI">Để dịch chuyển điểm hiện tại một khoảng cách nhất định (không tạo chuyển động), lập trình <br/></span><span lang="VI" style="font-family: Courier New">G52 X~ Y~ Z~ A~ B~ C~</span><span lang="VI">, trong đó các từ trục chứa giá trị bù mong muốn. Các trục là tùy chọn, nhưng ít nhất một trục phải được sử dụng. Nếu một trục không được khai báo, tọa độ của điểm hiện tại trên trục đó không thay đổi.</span></p>
+
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span style='font:7.0pt "Times New Roman"'>    </span></span><span lang="VI">Đây là lỗi nếu tất cả các trục đều bị bỏ qua.</span></p>
+
+<p class="MsoBodyText"><span lang="VI">G52 và G92 sử dụng chung một cơ chế trong Mach3 và không thể được sử dụng cùng nhau.</span></p>
+
+<p class="MsoBodyTextIndent"><span lang="VI">Khi thực thi G52, gốc của hệ tọa độ đang hoạt động sẽ bị dịch chuyển theo các giá trị đã cho.</span></p>
+
+<p class="MsoBodyTextIndent"><span lang="VI">Hiệu ứng của G52 có thể bị hủy bằng cách lập trình </span><span class="GCodeCharCharCharChar"><span lang="VI">G52 X0 Y0</span></span><span lang="VI">, v.v.</span></p>
+
+<p class="MsoBodyTextIndent"><span lang="VI">Ví dụ: Giả sử điểm hiện tại là X=4 trong hệ tọa độ hiện tại, sau đó lệnh </span><span lang="VI" style="font-family: Courier New">G52 X7</span><span lang="VI"> sẽ đặt bù trục X là 7, làm cho tọa độ X của điểm hiện tại trở thành -3.</span></p>
+
+<span lang="VI" style="font-size: 11.0pt; font-family: Times New Roman">Các giá trị bù trục luôn được sử dụng khi thực hiện chuyển động ở chế độ tọa độ tuyệt đối với bất kỳ hệ tọa độ gá đặt nào. Do đó, tất cả các hệ tọa độ gá đặt đều bị ảnh hưởng bởi G52.</span>
+
+<p><span lang="VI"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+
+<h2><span lang="VI"><a name="G53_Move_in_ABS_Coordinates">G53 Di Chuyển Trong Tọa Độ Tuyệt Đối</a></span></h2>
+
+<p class="MsoBodyText"><span lang="VI">Tọa độ tuyệt đối của máy: G53 - di chuyển trong hệ tọa độ máy. Để di chuyển tuyến tính đến một điểm xác định bằng tọa độ tuyệt đối, lập trình </span><span lang="VI" style="font-family: Courier New">G1 G53 X~ Y~ Z~ A~ B~ C~</span><span lang="VI"> (hoặc tương tự với G0 thay vì G1), trong đó tất cả các trục là tùy chọn, nhưng ít nhất một trục phải được sử dụng. G53 không có tính chất duy trì trạng thái và phải được lập trình trên mỗi dòng khi cần kích hoạt. Nếu G1 đang hoạt động, tốc độ di chuyển là tốc độ tiến dao hiện tại. Nếu G0 đang hoạt động, tốc độ di chuyển là tốc độ chạy dao nhanh.</span></p>
+
+<p class="MsoBodyText"><span lang="VI">Đây là lỗi nếu: </span></p>
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span style='font:7.0pt "Times New Roman"'>   
+</span></span><span lang="VI">G53 được sử dụng mà không có G0 hoặc G1 đang hoạt động,</span></p>
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span style='font:7.0pt "Times New Roman"'>   
+</span></span><span lang="VI">G53 được sử dụng khi bù bán kính dao đang bật. </span></p>
+<span lang="VI" style="font-size: 11.0pt; font-family: Times New Roman">Xem chương liên quan để có cái nhìn tổng quan về hệ tọa độ.</span><p>
+<span lang="VI"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+<p class="MsoBodyText"> </p>
+<h2><span lang="VI"><a name="G54-G59_and_G59_P1-254_Work_Offsets">G54-G59 và G59 P1-254 Bù trừ tọa độ làm việc</a></span></h2>
+<p class="MsoBodyText"><span lang="VI">Để chọn bù trừ tọa độ làm việc #1, lập trình </span><span lang="VI" style="font-family: Courier New">G54</span><span lang="VI">, và tương tự cho sáu bù trừ đầu tiên. Các cặp mã hệ thống-G tương ứng là: (1-G54), (2-G55), (3-G56), (4-G57), (5-G58), (6-G59) </span></p>
+<p class="MsoBodyText"><span lang="VI">Để truy cập bất kỳ trong số 254 bù trừ tọa độ làm việc (1 - 254), lập trình </span><span lang="VI" style="font-family: Courier New">G59 P~</span><span lang="VI">, trong đó từ P cho biết số bù trừ yêu cầu. Vì vậy, G59 P5 có tác dụng tương đương với G58. </span></p>
+<p class="MsoBodyText"><span lang="VI">Đây là lỗi nếu: </span></p>
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span style='font:7.0pt "Times New Roman"'>   
+</span></span><span lang="VI">một trong các mã G này được sử dụng khi bù bán kính dao đang bật. </span></p>
+<span lang="VI" style="font-size: 11.0pt; font-family: Times New Roman">Xem chương liên quan để có cái nhìn tổng quan về hệ tọa độ.</span><p>
+<span lang="VI"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+<p class="MsoBodyText"> </p>
+<h2><span lang="VI"><a name="G61_&amp;_G64_Path_Control_Mode">Chế độ kiểm soát đường đi G61 &amp; G64</a></span></h2>
+<p class="MsoBodyText"><span lang="VI">Lập trình </span>
+<span lang="VI" style="font-family: Courier New">G61</span><span lang="VI"> để đưa hệ thống gia công vào chế độ dừng chính xác, hoặc </span>
+<span lang="VI" style="font-family: Courier New">G64</span><span lang="VI"> để chuyển sang chế độ vận tốc không đổi. Có thể lập trình chế độ đang hoạt động mà không có vấn đề gì. Các chế độ này được mô tả chi tiết ở trên. </span></p>
+<p class="MsoBodyText"><span lang="VI"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+<p class="MsoBodyText">&nbsp;</p>
+<h2><span lang="VI"><a name="G68_&amp;_G69_Rotate_Coordinate_System">G68 &amp; 
+G69 Xoay Hệ Tọa Độ</a></span></h2>
+<p class="MsoBodyText"><span lang="VI">Lệnh </span>
+<span class="GCodeCharCharCharChar"><span lang="VI">G68 A~ B~ I~ R~</span></span><span lang="VI"> 
+dùng để xoay hệ tọa độ chương trình.</span></p>
+<p class="MsoBodyText"><span class="GCodeCharCharCharChar"><span lang="VI">A~</span></span><span lang="VI"> 
+là tọa độ X và </span><span class="GCodeCharCharCharChar">
+<span lang="VI">B~</span></span><span lang="VI"> là tọa độ Y của 
+tâm xoay trong hệ tọa độ hiện tại (bao gồm tất cả các bù trừ phôi, bù trừ dụng cụ và các dịch chuyển G52/G92).</span></p>
+<p class="MsoBodyText"><span class="GCodeCharCharCharChar"><span lang="VI">R~</span></span><span lang="VI"> 
+là góc xoay tính bằng độ (dương là ngược chiều kim đồng hồ khi nhìn từ trục Z dương).</span></p>
+<p class="MsoBodyText"><span class="GCodeCharCharCharChar"><span lang="VI">I~</span></span><span lang="VI"> 
+là tùy chọn và giá trị của nó không được sử dụng. Nếu </span>
+<span class="GCodeCharCharCharChar"><span lang="VI">I~</span></span><span lang="VI"> 
+có mặt, nó sẽ cộng giá trị R vào góc xoay hiện có được thiết lập bởi G68.</span></p>
+<p class="MsoBodyText"><span lang="VI">Ví dụ: </span>
+<span class="GCodeCharCharCharChar"><span lang="VI">G68 A12 B25 R45</span></span><span lang="VI"> 
+xoay hệ tọa độ 45 độ quanh điểm X=12, Y=25</span></p>
+<p class="MsoBodyText"><span lang="VI">Tiếp theo: </span>
+<span class="GCodeCharCharCharChar"><span lang="VI">G68 A12 B35 I1 R40</span></span><span lang="VI"> 
+để lại hệ tọa độ xoay 85 độ quanh X=12, Y=25</span></p>
+<span lang="VI" style="font-size: 11.0pt; font-family: Times New Roman">
+Lệnh </span><span class="GCodeCharCharCharChar">
+<span lang="VI" style="font-size: 11.0pt">G69</span></span><span lang="VI" style="font-size: 11.0pt; font-family: Times New Roman"> 
+dùng để hủy xoay.</span><p class="MsoBodyText"><b><span lang="VI">Ghi chú:</span></b></p>
+<p class="MsoBodyText" style="text-indent: -.25in; margin-left: 78.55pt">
+<span lang="VI" style="font-family: Symbol">·<span style='font:7.0pt "Times New Roman"'>        
+</span></span><span lang="VI">Lệnh này chỉ cho phép xoay khi mặt phẳng hiện tại là X-Y</span></p>
+<p class="MsoBodyText" style="text-indent: -.25in; margin-left: 78.55pt">
+<span lang="VI" style="font-family: Symbol">·<span style='font:7.0pt "Times New Roman"'>        
+</span></span><span lang="VI">Từ </span><span class="GCodeCharCharCharChar">
+<span lang="VI">I </span></span><span lang="VI">có thể được sử dụng ngay cả khi tâm xoay khác với lần sử dụng trước đó, tuy nhiên trong trường hợp này, kết quả cần được tính toán cẩn thận. Điều này có thể hữu ích khi mô phỏng đường chạy dao trên bề mặt động cơ.</span></p>
+<p class="MsoBodyText">
+<span lang="VI"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+<p> </p>
+<h2><span lang="VI"><a name="G70_&amp;_G71_Units">G70 &amp; G71 Đơn vị đo</a></span></h2>
+<p class="MsoBodyTextIndent"><span lang="VI">Lệnh </span>
+<span class="GCodeCharCharCharChar"><span lang="VI">G70</span></span><span lang="VI"> 
+để sử dụng đơn vị inch cho chiều dài. Lệnh </span>
+<span class="GCodeCharCharCharChar"><span lang="VI">G71</span></span><span lang="VI"> 
+để sử dụng đơn vị milimet. </span></p>
+<p class="MsoBodyTextIndent"><span lang="VI">Thông thường, nên lập trình G70 hoặc G71 gần đầu chương trình trước khi có bất kỳ chuyển động nào và không sử dụng lại ở bất kỳ đâu trong chương trình. Người sử dụng có trách nhiệm đảm bảo tất cả các giá trị số phù hợp với đơn vị chiều dài hiện tại. Xem thêm G20/G21, có cùng chức năng và được ưu tiên sử dụng.</span></p>
+<p class="MsoBodyTextIndent"><span lang="VI"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+<p class="MsoBodyText"> </p>
+<h2><span lang="VI"><a name="G73_High_Speed_Peck_Drill">G73 Khoan nhấp tốc độ cao</a></span></h2>
+<p class="MsoBodyTextIndent"><span lang="VI">Chu trình G73 được sử dụng để khoan sâu hoặc phay với tính năng phá phoi. Xem thêm G83. Các bước lùi dao trong chu trình này giúp phá phoi nhưng không rút hoàn toàn mũi khoan khỏi lỗ. Phù hợp với dụng cụ có rãnh xoắn dài để đảm bảo phoi bị phá có thể được đưa ra khỏi lỗ. Chu trình này sử dụng giá trị Q, đại diện cho bước tiến dọc theo trục Z. Cú pháp lệnh:</span></p>
+<p class="MsoNormal"><span lang="VI">                        </span>
+<span lang="VI" style="font-family: Courier New">G73 X~ Y~ Z~ A~ B~ C~ R~ L~ 
+Q~       </span></p>
+<ul>
+<li>
+<p class="BulletBody"><span lang="VI">Chuyển động chuẩn bị, như mô tả trong các chu trình G81 đến G89.</span></p></li>
+<li>
+<p class="BulletBody">
+<span lang="VI" style='font:7.0pt "Times New Roman"'> </span><span lang="VI">Trục Z di chuyển xuống theo tốc độ cắt hiện tại với khoảng cách bằng delta hoặc đến vị trí Z, tùy theo giá trị nào nông hơn. </span></p></li>
+<li>
+<p class="BulletBody"><span lang="VI">Lùi nhanh một khoảng cách được xác định trong G73 Pullback DRO trên màn hình Cài đặt.</span></p></li>
+<li>
+<p class="BulletBody"><span lang="VI">Di chuyển nhanh xuống đáy lỗ hiện tại, nhưng lùi lại một chút.</span></p></li>
+<li>
+<p class="BulletBody"><span lang="VI">Lặp lại các bước 1, 2 và 3 cho đến khi đạt vị trí Z mục tiêu tại bước 1.</span></p></li>
+<li>
+<p class="BulletBody">
+<span lang="VI" style='font:7.0pt "Times New Roman"'> </span><span lang="VI">Rút trục Z nhanh chóng về vị trí an toàn.</span></p></li>
+</ul>
+<p class="MsoBodyTextIndent"><span lang="VI">Lỗi xảy ra nếu: </span></p>
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span style='font:7.0pt "Times New Roman"'>   
+</span></span><span lang="VI">Giá trị Q là số âm hoặc bằng 0.</span></p>
+<p class="IndentBulletBody"><span lang="VI"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+<p class="MsoBodyText"> </p>
+<h2><span lang="VI"><a name="G80_Cancel_Can_Cycle">G80 Hủy chu trình lặp</a></span></h2>
+<p class="MsoBodyText"><span lang="VI"> Lệnh </span>
+<span lang="VI" style="font-family: Courier New">G80</span><span lang="VI"> 
+được sử dụng để đảm bảo không có bất kỳ chuyển động nào của trục xảy ra. Lỗi xảy ra nếu:</span></p>
+<ul>
+<li>
+<span lang="VI" style="font-size: 11.0pt; font-family: Times New Roman">
+	Các từ trục được lập trình khi G80 đang hoạt động, trừ khi một mã G thuộc nhóm 
+	0 được lập trình có sử dụng từ trục.</span></li>
+</ul>
+<p><span lang="VI"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+<p class="MsoBodyText"> </p>
+<h2><span lang="VI"><a name="G81_-_G89_Cannend_Cycles">G81 - G89 Chu trình lặp</a></span></h2>
+<p class="MsoBodyText"><span lang="VI">Các chu trình lặp G81 đến G89 đã được triển khai như mô tả trong phần này. Hai ví dụ được cung cấp kèm theo mô tả của G81 bên dưới.</span></p>
+<p class="MsoBodyText"><span lang="VI">Tất cả các chu trình lặp được thực hiện theo mặt phẳng hiện đang được chọn. Bất kỳ trong ba mặt phẳng (XY, YZ, ZX) đều có thể được chọn. Trong phần này, hầu hết các mô tả giả định rằng mặt phẳng XY đã được chọn. Nếu mặt phẳng YZ hoặc XZ được chọn, hành vi sẽ tương tự.</span></p>
+<p class="MsoBodyText"><span lang="VI">Các từ trục quay được phép sử dụng trong các chu trình lặp, nhưng tốt hơn là nên bỏ qua chúng. Nếu sử dụng từ trục quay, các giá trị số phải giống với vị trí hiện tại để tránh chuyển động không mong muốn của trục quay.</span></p>
+<p class="MsoBodyText"><span lang="VI">Tất cả các chu trình lặp sử dụng các giá trị X, Y, R và Z trong mã NC. Các giá trị này được sử dụng để xác định vị trí X, Y, R và Z. Giá trị R (thường có nghĩa là vị trí lùi dao) nằm dọc theo trục vuông góc với mặt phẳng hiện được chọn (trục Z đối với mặt phẳng XY, trục X đối với mặt phẳng YZ, trục Y đối với mặt phẳng XZ). Một số chu trình lặp có thể sử dụng thêm các tham số bổ sung.</span></p>
+<p class="MsoBodyText"><span lang="VI">Trong chu trình lặp, một số giá trị có thể được giữ nguyên nếu lệnh được lặp lại trên nhiều dòng liên tiếp. Trong trường hợp này, giá trị đó bắt buộc phải có trên dòng đầu tiên nhưng có thể được bỏ qua ở các dòng tiếp theo nếu không thay đổi. Giá trị R luôn được giữ nguyên.</span></p>
+<p class="MsoBodyText"><span lang="VI">Trong chế độ tọa độ tương đối: khi mặt phẳng XY được chọn, các giá trị X, Y và R được tính là khoảng cách gia tăng từ vị trí hiện tại, còn giá trị Z là khoảng cách gia tăng tính từ vị trí trục Z trước khi di chuyển. Khi mặt phẳng YZ hoặc XZ được chọn, cách xử lý các từ trục sẽ tương tự. Trong chế độ tọa độ tuyệt đối, các giá trị X, Y, R và Z là vị trí tuyệt đối trong hệ tọa độ hiện tại.</span></p>
+<p class="MsoBodyText"><span lang="VI">Giá trị L là tùy chọn và đại diện cho số lần lặp lại. L=0 không được phép. Nếu sử dụng tính năng lặp lại, thường sẽ sử dụng trong chế độ tọa độ tương đối để lặp lại cùng một chuỗi chuyển động tại nhiều vị trí cách đều nhau theo một đường thẳng. Trong chế độ tọa độ tuyệt đối, nếu L > 1, có nghĩa là "thực hiện cùng một chu trình tại cùng một vị trí nhiều lần". Nếu bỏ qua giá trị L, mặc định sẽ là L=1. Giá trị L không được giữ nguyên qua các lần lặp.</span></p>
+<p class="MsoBodyText"><span lang="VI">Khi L > 1 trong chế độ tọa độ tương đối với mặt phẳng XY được chọn, các vị trí X và Y sẽ được xác định bằng cách cộng các giá trị X và Y đã cho vào vị trí X và Y hiện tại (ở lần thực hiện đầu tiên) hoặc vào vị trí X và Y cuối cùng của lần thực hiện trước đó (trong các lần lặp lại tiếp theo). Các vị trí R và Z không thay đổi trong các lần lặp lại.</span></p>
+<p class="MsoBodyText"><span lang="VI">  Chiều cao của bước rút dao ở cuối mỗi lần lặp (gọi là "clear Z" trong mô tả dưới đây) được xác định bởi chế độ rút dao: hoặc trở về vị trí Z ban đầu (nếu vị trí đó cao hơn vị trí R và chế độ rút dao là G98), hoặc về vị trí R. </span></p>
+<p class="MsoBodyText"><span lang="VI">Lỗi sẽ xảy ra nếu: </span></p>
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span style='font:7.0pt "Times New Roman"'>   
+</span></span><span lang="VI">Các giá trị X, Y và Z đều bị thiếu trong chu trình gia công tự động (canned cycle), </span></p>
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span style='font:7.0pt "Times New Roman"'>   
+</span></span><span lang="VI">Giá trị P bắt buộc nhưng lại sử dụng số P âm, </span></p>
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span style='font:7.0pt "Times New Roman"'>   
+</span></span><span lang="VI">Giá trị L không phải là số nguyên dương, </span></p>
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span style='font:7.0pt "Times New Roman"'>   
+</span></span><span lang="VI">Sử dụng chuyển động trục quay trong chu trình gia công tự động, </span></p>
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span style='font:7.0pt "Times New Roman"'>   
+</span></span><span lang="VI">Chế độ tốc độ tiến dao thời gian nghịch đảo (inverse time feed rate) đang hoạt động trong chu trình gia công tự động, </span></p>
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span style='font:7.0pt "Times New Roman"'>   
+</span></span><span lang="VI">Chế độ bù bán kính dao đang hoạt động trong chu trình gia công tự động. </span></p>
+<p class="MsoBodyText"><span lang="VI">Khi mặt phẳng XY đang hoạt động, giá trị Z được giữ nguyên và lỗi sẽ xảy ra nếu: </span></p>
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span style='font:7.0pt "Times New Roman"'>   
+</span></span><span lang="VI">Thiếu giá trị Z và chu trình gia công tự động đó chưa được kích hoạt trước đó, </span></p>
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span style='font:7.0pt "Times New Roman"'>   
+</span></span><span lang="VI">Giá trị R nhỏ hơn giá trị Z. </span></p>
+<p class="MsoBodyText"><span lang="VI">Khi mặt phẳng XZ đang hoạt động, giá trị Y được giữ nguyên và lỗi sẽ xảy ra nếu: </span></p>
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span style='font:7.0pt "Times New Roman"'>   
+</span></span><span lang="VI">Thiếu giá trị Y và chu trình gia công tự động đó chưa được kích hoạt trước đó, </span></p>
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span style='font:7.0pt "Times New Roman"'>   
+</span></span><span lang="VI">Giá trị R nhỏ hơn giá trị Y. </span></p>
+<p class="MsoBodyText"><span lang="VI">Khi mặt phẳng YZ đang hoạt động, giá trị X được giữ nguyên và lỗi sẽ xảy ra nếu: </span></p>
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span style='font:7.0pt "Times New Roman"'>   
+</span></span><span lang="VI">Thiếu giá trị X và chu trình gia công tự động đó chưa được kích hoạt trước đó, </span></p>
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span style='font:7.0pt "Times New Roman"'>   
+</span></span><span lang="VI">Giá trị R nhỏ hơn giá trị X. </span></p>
+<h4><span lang="vi">Chuyển động sơ bộ và chuyển động trung gian</span></h4>
+<p class="MsoBodyText"><span lang="VI">Ở giai đoạn đầu của bất kỳ chu trình gia công tự động nào, khi mặt phẳng XY được chọn, nếu vị trí hiện tại của trục Z thấp hơn vị trí R, trục Z sẽ di chuyển đến vị trí R. Điều này chỉ xảy ra một lần, bất kể giá trị của L. </span></p>
+<p class="MsoBodyText"><span lang="VI">Ngoài ra, vào đầu chu trình đầu tiên và mỗi lần lặp lại, các chuyển động sau sẽ được thực hiện: </span></p>
+<p class="BulletBody">
+<span lang="VI" style='font:7.0pt "Times New Roman"'>
+                          </span><span lang="VI">một chuyển động nhanh song song với mặt phẳng XY đến vị trí XY đã cho, </span></p>
+<p class="BulletBody">
+<span lang="VI" style='font:7.0pt "Times New Roman"'>
+                          </span><span lang="VI">một chuyển động nhanh dọc theo trục Z đến vị trí R, nếu nó chưa ở vị trí R. </span>
+</p>
+<span lang="VI" style="font-size: 11.0pt; font-family: Times New Roman">Nếu mặt phẳng XZ hoặc YZ đang hoạt động, các chuyển động sơ bộ và trung gian sẽ tương tự. </span>
+<p><span lang="vi"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+<p> </p>
+<h2><span lang="vi"><a name="G81_Drill_Cycle">Chu trình khoan G81</a></span></h2>
+<p class="MsoBodyText"><span lang="VI">Chu trình G81 được thiết kế cho quá trình khoan. Cú pháp lệnh: </span><span lang="VI" style="font-family: Courier New">G81 
+X~ Y~ Z~ A~ B~ C~ R~ L~</span><span lang="VI"> </span></p>
+<ul>
+<li>
+<p class="BulletBody"><span lang="VI">Chuyển động sơ bộ, như mô tả ở trên. </span></p></li>
+<li>
+<p class="BulletBody"><span lang="VI">Di chuyển trục Z xuống vị trí Z với tốc độ tiến dao hiện tại. </span></p></li>
+<li>
+<p class="BulletBody">
+<span lang="VI" style='font:7.0pt "Times New Roman"'> </span><span lang="VI">Rút trục Z với tốc độ chạy dao nhanh về vị trí clear Z. </span></p></li>
+</ul>
+<p class="MsoBodyText"><b><span lang="VI">Ví dụ 1</span></b><span lang="VI">. Giả sử vị trí hiện tại là (1, 2, 3) và mặt phẳng XY đã được chọn, và dòng mã NC sau được thực thi. </span></p>
+<p class="GCodeCharCharChar"><span lang="VI">G90 G81 G98 X4 Y5 Z1.5 R2.8
+</span></p>
+<p class="MsoBodyText"><span lang="VI">Lệnh này sử dụng chế độ tọa độ tuyệt đối (G90), chế độ rút Z cũ (G98) và gọi chu trình khoan G81 thực hiện một lần. X là 4, Y là 5, Z là 1.5, R là 2.8. Các chuyển động sau sẽ diễn ra: </span></p>
+<ul>
+<li>
+<p class="BulletBody"><span lang="VI">một chuyển động nhanh song song với mặt phẳng XY đến tọa độ (4,5,3) </span></p></li>
+<li>
+<p class="BulletBody"><span lang="VI">một chuyển động nhanh theo trục Z đến tọa độ (4,5,2.8) </span></p></li>
+<li>
+<p class="BulletBody"><span lang="VI">một chuyển động tiến dao theo trục Z đến tọa độ (4,5,1.5) </span></p></li>
+<li>
+<p class="BulletBody"><span lang="VI">một chuyển động nhanh theo trục Z đến tọa độ (4,5,3) </span></p></li>
+</ul>
+<p class="MsoBodyText"><b><span lang="VI">Ví dụ 2</span></b><span lang="VI">. Giả sử vị trí hiện tại là (1, 2, 3) và mặt phẳng XY đã được chọn, và dòng mã NC sau được thực thi. </span></p>
+<p class="GCodeCharCharChar"><span lang="VI">G91 G81 G98 X4 Y5 Z-0.6 R1.8 L3
+</span></p>
+<p class="MsoBodyText"><span lang="VI">Lệnh này sử dụng chế độ tọa độ tương đối (G91), chế độ rút Z cũ và gọi chu trình khoan G81 lặp lại ba lần. X là 4, Y là 5, Z là -0.6, R là 1.8. Vị trí ban đầu X là 5 (=1+4), vị trí ban đầu Y là 7 (=2+5), vị trí clear Z là 4.8 (=1.8+3), và vị trí Z là 4.2 (=4.8-0.6). Giá trị Z cũ là 3.0</span></p>
+<p class="MsoBodyText"><span lang="VI">Chuyển động đầu tiên là di chuyển theo trục Z đến (1,2,4.8), vì Z cũ &lt; clear Z. </span></p>
+<p class="MsoBodyText"><span lang="VI">Mỗi lần lặp lại bao gồm 3 chuyển động. </span></p>
+<ul>
+<li>
+<p class="BulletBody"><span lang="VI">một chuyển động nhanh song song với mặt phẳng XY đến (5,7,4.8)</span></p></li>
+<li>
+<p class="BulletBody"><span lang="VI">một chuyển động tiến dao song song với trục Z đến (5,7,4.2)</span></p></li>
+<li>
+<p class="BulletBody"><span lang="VI">một chuyển động nhanh song song với trục Z đến (5,7,4.8)</span></p></li>
+</ul>
+<p class="MsoBodyText"><span lang="VI">Lần lặp thứ hai bao gồm 3 bước di chuyển. 
+Vị trí X được đặt lại thành 9 (=5+4) và vị trí Y thành 12 (=7+5). </span></p>
+<ul>
+<li>
+<p class="BulletBody"><span lang="VI">một chuyển động nhanh song song với mặt phẳng XY đến (9,12,4.8)</span></p></li>
+<li>
+<p class="BulletBody"><span lang="VI">một chuyển động tiến dao song song với trục Z đến (9,12,4.2)</span></p></li>
+<li>
+<p class="BulletBody"><span lang="VI">một chuyển động nhanh song song với trục Z đến (9,12,4.8)</span></p></li>
+</ul>
+<p class="MsoBodyText"><span lang="VI">Lần lặp thứ ba bao gồm 3 bước di chuyển. 
+Vị trí X được đặt lại thành 13 (=9+4) và vị trí Y thành 17 (=12+5). </span></p>
+<ul>
+<li>
+<p class="BulletBody"><span lang="VI">một chuyển động nhanh song song với mặt phẳng XY đến (13,17,4.8)</span></p></li>
+<li>
+<p class="BulletBody"><span lang="VI">một chuyển động tiến dao song song với trục Z đến (13,17,4.2)</span></p></li>
+<li>
+<p class="BulletBody"><span lang="VI">một chuyển động nhanh song song với trục Z đến (13,17,4.8)</span></p></li>
+</ul>
+<p class="IndentBulletBody"><span lang="VI"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+<p class="IndentBulletBody"> </p>
+<h2><a name="G82_Drill_Cycle_with_Dwell">Chu trình khoan G82 với thời gian dừng</a></h2>
+<p class="MsoBodyText"><span lang="VI">Chu trình G82 được sử dụng để khoan. Cú pháp chương trình: </span></p>
+<p class="MsoBodyText"><span lang="VI">          </span>
+<span lang="VI" style="font-family: Courier New">G82 X~ Y~ Z~ A~ B~ C~ R~ L~ P~ </span></p>
+<ul>
+<li>
+<p class="BulletBody"><span lang="VI">Chuyển động chuẩn bị, như mô tả ở trên.</span></p></li>
+<li>
+<p class="BulletBody"><span lang="VI">Di chuyển trục Z với tốc độ tiến dao hiện tại đến vị trí Z.</span></p></li>
+<li>
+<p class="BulletBody"><span lang="VI">Dừng lại trong khoảng thời gian P giây.</span></p></li>
+<li>
+<p class="BulletBody"><span lang="VI">Rút trục Z với tốc độ di chuyển nhanh để thoát khỏi vùng gia công.</span></p></li>
+</ul>
+<p class="BulletBody"><span lang="VI"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+<p> </p>
+<h2><a name="G83_Peck_Drill_Cycle">Chu trình khoan G83 (khoan kiểu nhấp nhả)</a></h2>
+<p class="MsoBodyText"><span lang="VI">Chu trình G83 (thường được gọi là khoan kiểu nhấp nhả) được sử dụng để khoan sâu hoặc phay với chức năng phá vỡ phoi. Xem thêm G73. 
+Các lần rút dao trong chu trình này giúp làm sạch lỗ khoan khỏi phoi và cắt đứt các sợi phoi dài (thường xảy ra khi khoan nhôm). 
+Chu trình này có một giá trị Q đại diện cho khoảng gia công gia tăng theo trục Z. Cú pháp chương trình: </span></p>
+<p class="MsoBodyText"><span lang="VI">          </span>
+<span lang="VI" style="font-family: Courier New">G83 X~ Y~ Z~ A~ B~ C~ R~ L~ Q~ </span></p>
+<ul>
+<li>
+<p class="BulletBody"><span lang="VI">Chuyển động chuẩn bị, như mô tả ở trên.</span></p></li>
+<ul>
+<li>
+<p class="BulletBody">
+<span lang="VI" style='font:7.0pt "Times New Roman"'> </span><span lang="VI">Di chuyển trục Z chỉ theo tốc độ tiến dao hiện tại xuống dưới theo giá trị delta hoặc đến vị trí Z, tùy theo giá trị nào nông hơn.</span></p></li>
+<li>
+<p class="BulletBody"><span lang="VI">Rút nhanh về vị trí Z an toàn.</span></p></li>
+<li>
+<p class="BulletBody"><span lang="VI">Di chuyển nhanh xuống đáy lỗ hiện tại, lùi lại một chút.</span></p></li>
+<li>
+<p class="BulletBody"><span lang="VI">Lặp lại bước 1, 2 và 3 cho đến khi đạt vị trí Z tại bước 1.</span></p></li>
+<li>
+<p class="BulletBody"><span lang="VI">Rút trục Z với tốc độ di chuyển nhanh để thoát khỏi vùng gia công.</span></p></li>
+</ul>
+<p class="MsoBodyText"><span lang="VI">Lỗi xảy ra nếu:</span></p>
+<ul>
+<li>
+<span lang="VI" style="font-size: 11.0pt; font-family: Times New Roman">
+	Số Q là số âm hoặc bằng 0.</span></li>
+</ul>
+<p><span lang="VI"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+<p> </p>
+<h1><span lang="VI"><font face="Times New Roman" size="5">
+<a name="G84_Not_Supported">G84 Không được hỗ trợ</a></font></span></h1>
+<p>Mã này phụ thuộc vào thiết bị điều khiển chuyển động được sử dụng.</p>
+<p><span lang="VI"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+<p class="MsoBodyText"> </p>
+<h2><a name="G85_Boring_or_Reaming_Cycle">Chu trình doa hoặc khoét rộng G85</a></h2>
+<p class="MsoBodyText"><span lang="VI">Chu trình G85 được sử dụng để doa hoặc khoét rộng, nhưng cũng có thể áp dụng cho khoan hoặc phay. Cú pháp chương trình:</span></p>
+<p class="MsoBodyText">
+<span lang="VI" style="font-family: Courier New">G85 X~ Y~ Z~ A~ B~ C~ R~ L~</span></p>
+<ul>
+<li>
+<p class="BulletBody"><span lang="VI">Chuyển động chuẩn bị, như mô tả ở trên.</span></p></li>
+<li>
+<p class="BulletBody"><span lang="VI">Di chuyển trục Z với tốc độ tiến dao hiện tại đến vị trí Z.</span></p></li>
+<li>
+<p class="BulletBody"><span lang="VI">Rút trục Z với tốc độ tiến dao hiện tại để thoát khỏi vùng gia công.</span></p></li>
+</ul>
+<p><span lang="VI"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+<p> </p>
+<h2><a name="G86_Boring_Cycle">Chu trình doa G86</a></h2>
+<p class="MsoBodyText"><span lang="VI">Chu trình G86 được sử dụng để doa. Chu trình này sử dụng tham số P để chỉ thời gian dừng (dwell). Cú pháp chương trình:</span></p>
+<p class="MsoBodyText">
+<span lang="VI" style="font-family: Courier New">G86 X~ Y~ Z~ A~ B~ C~ R~ L~ P~</span></p>
+<ul>
+<li>
+<p class="BulletBody"><span lang="VI">Chuyển động chuẩn bị, như mô tả ở trên.</span></p></li>
+<li>
+<p class="BulletBody"><span lang="VI">Di chuyển trục Z với tốc độ tiến dao hiện tại đến vị trí Z.</span></p></li>
+<li>
+<p class="BulletBody"><span lang="VI">Dừng lại trong khoảng thời gian P giây.</span></p></li>
+<li>
+<p class="BulletBody"><span lang="VI">Dừng quay trục chính.</span></p></li>
+<li>
+<p class="BulletBody"><span lang="VI">Rút trục Z với tốc độ di chuyển nhanh để thoát khỏi vùng gia công.</span></p></li>
+<li>
+<p class="BulletBody"><span lang="VI">Khởi động lại trục chính theo hướng ban đầu.</span></p></li>
+</ul>
+<p class="MsoBodyText"><span lang="VI">Trục chính phải đang quay trước khi sử dụng chu trình này. Lỗi xảy ra nếu:</span></p>
+
+<ul>
+<li>
+<span style="font-size: 11.0pt; font-family: Times New Roman">
+	Trục chính không quay trước khi chu trình này được thực thi.</span></li>
+</ul>
+<p><a href="#Top_Of_File">Quay lại đầu trang</a></p>
+
+<h2><a name="G87_Cycle">Chu trình G87</a></h2>
+<p>Mã lệnh này phụ thuộc vào thiết bị điều khiển chuyển động được sử dụng.</p>
+<p><a href="#Top_Of_File">Quay lại đầu trang</a></p>
+
+<h2><a name="G88_Boring_Cycle">Chu trình khoan G88</a></h2>
+<p>Chu trình G88 được sử dụng để khoan. Chu trình này sử dụng tham số P, trong đó P xác định số giây dừng.</p>
+<p>Lệnh:</p>
+<p style="font-family: Courier New">G88 X~ Y~ Z~ A~ B~ C~ R~ L~ P~</p>
+<ul>
+<li>Chuyển động ban đầu, như mô tả ở trên.</li>
+<li>Di chuyển trục Z với tốc độ cắt hiện tại đến vị trí Z.</li>
+<li>Dừng trong khoảng thời gian P giây.</li>
+<li>Dừng quay trục chính.</li>
+<li>Dừng chương trình để người vận hành có thể rút trục chính thủ công.</li>
+<li>Khởi động lại trục chính theo hướng đã di chuyển trước đó.</li>
+</ul>
+<p><a href="#Top_Of_File">Quay lại đầu trang</a></p>
+
+<h2><a name="G89_Boring_Cycle">Chu trình khoan G89</a></h2>
+<p>Chu trình G89 được sử dụng để khoan. Chu trình này sử dụng tham số P, trong đó P xác định số giây dừng.</p>
+<p>Lệnh:</p>
+<p style="font-family: Courier New">G89 X~ Y~ Z~ A~ B~ C~ R~ L~ P~</p>
+<ul>
+<li>Chuyển động ban đầu, như mô tả ở trên.</li>
+<li>Di chuyển trục Z với tốc độ cắt hiện tại đến vị trí Z.</li>
+<li>Dừng trong khoảng thời gian P giây.</li>
+<li>Rút trục Z với tốc độ cắt hiện tại để thoát khỏi vị trí Z.</li>
+</ul>
+<p><a href="#Top_Of_File">Quay lại đầu trang</a></p>
+
+<h2><a name="G90_&amp;_G91_Distance_Mode">Chế độ khoảng cách G90 &amp; G91</a></h2>
+<p>Mã Mach3 có thể được diễn giải theo một trong hai chế độ khoảng cách: tuyệt đối hoặc tương đối.</p>
+<p>Để vào chế độ khoảng cách tuyệt đối, sử dụng lệnh:</p>
+<p style="font-family: Courier New">G90</p>
+<p>Trong chế độ khoảng cách tuyệt đối, các giá trị trục (X, Y, Z, A, B, C) thường biểu thị vị trí trong hệ tọa độ hiện hành. Bất kỳ ngoại lệ nào đều được mô tả rõ trong phần hướng dẫn G-code.</p>
+<p>Để vào chế độ khoảng cách tương đối, sử dụng lệnh:</p>
+<p style="font-family: Courier New">G91</p>
+<p>Trong chế độ khoảng cách tương đối, các giá trị trục (X, Y, Z, A, B, C) thường biểu thị mức dịch chuyển so với giá trị hiện tại.</p>
+<p>Các giá trị I và J luôn biểu thị mức dịch chuyển, bất kể chế độ khoảng cách đang được thiết lập. Giá trị K biểu thị mức dịch chuyển trong tất cả các trường hợp, ngoại trừ chu trình khoan G87, nơi ý nghĩa của nó thay đổi theo chế độ khoảng cách.</p>
+<p><a href="#Top_Of_File">Quay lại đầu trang</a></p>
+
+<h2><a name="G90.1_&amp;_G91.1_Set_IJK_Arc_Mode">Thiết lập chế độ cung tròn IJK G90.1 &amp; G91.1</a></h2>
+<p>Việc diễn giải các giá trị IJK trong các mã G02 và G03 có thể theo một trong hai chế độ khoảng cách: tuyệt đối hoặc tương đối.</p>
+<p>Để vào chế độ cung tròn tuyệt đối, sử dụng lệnh:</p>
+<p style="font-family: Courier New">G90.1</p>
+<p>Trong chế độ này, các giá trị IJK biểu thị vị trí tuyệt đối theo hệ tọa độ hiện hành.</p>
+<p>Để vào chế độ cung tròn tương đối, sử dụng lệnh:</p>
+<p style="font-family: Courier New">G91.1</p>
+<p>Trong chế độ này, các giá trị IJK thường biểu thị mức dịch chuyển từ điểm điều khiển hiện tại.</p>
+<p>Việc thiết lập sai chế độ này có thể dẫn đến các cung tròn hiển thị sai hướng và kích thước trong đường chạy dao.</p>
+<p><a href="#Top_Of_File">Quay lại đầu trang</a></p>
+<h2><a name="G92,G92.1,G92.2_&amp;_G92.3_Offsets">G92,G92.1,G92.2 &amp; G92.3 
+Offsets</a></h2>
+<p class="MsoBodyText"><span lang="VI">Xem chương về hệ tọa độ 
+để biết đầy đủ chi tiết. Bạn được khuyến cáo không sử dụng tính năng cũ này trên bất kỳ 
+trục nào nếu đã có một offset khác được áp dụng.</span></p>
+<p class="MsoBodyText"><span lang="VI">Để đặt tọa độ của điểm hiện tại theo giá trị mong muốn (không có chuyển động), lập trình<br/>
+ </span><span lang="VI" style="font-family: Courier New">G92 X~ Y~ Z~ A~ B~ 
+C~</span><span lang="VI"> , trong đó các từ trục chứa giá trị mong muốn cho từng trục. 
+Tất cả các từ trục là tùy chọn, ngoại trừ ít nhất một trục phải được sử dụng. 
+Nếu một trục không được khai báo, tọa độ trên trục đó của điểm hiện tại sẽ không thay đổi. 
+Sẽ xảy ra lỗi nếu: </span></p>
+<p class="IndentBulletBody"><span lang="VI" style="font-family: Symbol">¨<span style='font:7.0pt "Times New Roman"'>   
+</span></span><span lang="VI">tất cả các từ trục đều bị bỏ qua. </span></p>
+<p class="MsoBodyTextIndent"><span lang="VI">G52 và G92 sử dụng cơ chế nội bộ chung trong Mach3 
+và không thể được sử dụng đồng thời.</span></p>
+<p class="MsoBodyText"><span lang="VI">Khi G92 được thực thi, gốc của hệ tọa độ hiện đang hoạt động sẽ bị dịch chuyển. 
+Để thực hiện điều này, các giá trị bù gốc được tính toán sao cho tọa độ của điểm hiện tại 
+so với gốc đã dịch chuyển sẽ giống như giá trị chỉ định trên dòng chứa lệnh G92. 
+Ngoài ra, các tham số từ 5211 đến 5216 sẽ được thiết lập cho các giá trị bù trên các trục X, Y, Z, A, B và C. 
+Giá trị bù cho một trục là khoảng cách mà gốc cần dịch chuyển để điểm điều khiển trên trục đó có giá trị tọa độ mong muốn. </span></p>
+<p class="MsoBodyText"><span lang="VI">Ví dụ, giả sử điểm hiện tại có tọa độ X=4 trong hệ tọa độ đang sử dụng 
+và giá trị bù trục X hiện tại là 0, thì </span>
+<span lang="VI" style="font-family: Courier New">G92 X7</span><span lang="VI"> 
+sẽ đặt giá trị bù trục X thành -3, đặt tham số 5211 thành -3 và làm cho tọa độ X của điểm hiện tại trở thành 7. </span></p>
+<p class="MsoBodyText"><span lang="VI">Các giá trị bù trục luôn được áp dụng khi có chuyển động trong chế độ khoảng cách tuyệt đối, 
+sử dụng bất kỳ hệ tọa độ gá đặt nào. Do đó, tất cả các hệ tọa độ gá đặt đều bị ảnh hưởng bởi G92.
+</span></p>
+<p class="MsoBodyText"><span lang="VI">Chế độ khoảng cách tương đối không ảnh hưởng đến hoạt động của G92. </span></p>
+<p class="MsoBodyText"><span lang="VI">Có thể có các giá trị bù khác không bằng 0 đang hoạt động khi G92 được gọi. 
+Các giá trị bù cũ sẽ bị loại bỏ trước khi áp dụng giá trị mới. 
+Về mặt toán học, giá trị mới của mỗi bù trục là A+B, trong đó A là giá trị mới nếu bù cũ bằng 0, và B là giá trị bù cũ. 
+Ví dụ, sau ví dụ trước, giá trị X của điểm hiện tại là 7. Nếu 
+</span><span lang="VI" style="font-family: Courier New">G92 X9</span><span lang="VI"> 
+được lập trình, giá trị bù trục X mới sẽ là -5, được tính bằng công thức [[7-9] + -3]. 
+Nói cách khác, </span>
+<span lang="VI" style="font-family: Courier New">G92 X9</span><span lang="VI"> 
+sẽ tạo ra cùng một giá trị bù bất kể giá trị bù G92 trước đó là gì.</span></p>
+<p class="MsoBodyText"><span lang="VI">Để đặt lại các giá trị bù trục về 0, lập trình 
+</span><span lang="VI" style="font-family: Courier New">G92.1</span><span lang="VI"> 
+hoặc </span><span lang="VI" style="font-family: Courier New">G92.2</span><span lang="VI">. 
+G92.1 sẽ đặt các tham số 5211 đến 5216 về 0, trong khi G92.2 giữ nguyên giá trị hiện tại của chúng. </span></p>
+<p class="MsoBodyText"><span lang="VI">Để đặt giá trị bù trục bằng giá trị trong các tham số 5211 đến 5216, lập trình 
+</span>
+<span lang="VI" style="font-family: Courier New">G92.3</span><span lang="VI">
+</span></p>
+<span lang="VI" style="font-size: 11.0pt; font-family: Times New Roman">Bạn có thể đặt giá trị bù trục trong một chương trình 
+và sử dụng lại cùng một giá trị bù trong chương trình khác. 
+Lập trình G92 trong chương trình đầu tiên để thiết lập các tham số 5211 đến 5216. 
+Không sử dụng G92.1 trong phần còn lại của chương trình đầu tiên. 
+Các giá trị tham số sẽ được lưu khi chương trình đầu tiên kết thúc và được khôi phục khi chương trình thứ hai bắt đầu. 
+Sử dụng G92.3 gần đầu chương trình thứ hai để khôi phục các giá trị bù đã lưu trong chương trình đầu tiên.</span><p><span lang="VI"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+<p> </p>
+<h2><a name="G93_Inverse_Time">G93 Thời gian nghịch đảo</a></h2>
+<p class="MsoBodyText"><span lang="VI">Trong chế độ tốc độ tiến dao theo thời gian nghịch đảo, 
+một giá trị F có nghĩa là chuyển động phải được hoàn thành trong [một chia cho giá trị F] phút. 
+Ví dụ, nếu giá trị F là 2.0, chuyển động phải được hoàn thành trong nửa phút. </span></p>
+<p class="MsoBodyText"><span lang="VI"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+<p> </p>
+<h2><a name="G94_Units_Per_Minute">G94 Đơn vị trên phút</a></h2>
+<p class="MsoBodyText"><span lang="VI">Trong chế độ tốc độ tiến dao theo đơn vị trên phút, 
+giá trị F trên dòng lệnh được hiểu là điểm điều khiển sẽ di chuyển với một số inch trên phút, 
+milimét trên phút hoặc độ trên phút, tùy thuộc vào đơn vị chiều dài đang sử dụng 
+và trục hoặc các trục đang di chuyển. </span></p>
+<p class="MsoBodyText"><span lang="VI"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+<p> </p>
+<h2><a name="G98_&amp;_G99_Canned_Cycle_Return">G98 &amp; G99 Trả về chu trình đóng gói</a></h2>
+<p class="MsoBodyText"><span lang="VI">Khi trục chính rút lên trong các chu trình đóng gói, 
+có hai tùy chọn về khoảng cách rút lên: </span></p>
+<ul>
+<li>
+<p class="MsoBodyText" style="text-indent: -.25in; margin-left: 60.55pt">
+<span lang="VI">Rút lên vuông góc với mặt phẳng đã chọn đến vị trí được chỉ định bởi giá trị R, hoặc </span></p></li>
+<li>
+<p class="MsoBodyText" style="text-indent: -.25in; margin-left: 60.55pt">
+<span lang="VI"><span style='font:7.0pt "Times New Roman"'> </span>Rút lên 
+	vuông góc với mặt phẳng đã chọn đến vị trí mà trục đang ở ngay trước khi chu trình đóng gói bắt đầu 
+	(trừ khi vị trí đó thấp hơn vị trí được chỉ định bởi giá trị R, khi đó sử dụng vị trí R).
+	</span></p></li>
+</ul>
+<span lang="VI">Để sử dụng tùy chọn (1), lập trình </span>
+<span lang="VI" style="font-family: Courier New">G99</span><span lang="VI">. 
+Để sử dụng tùy chọn (2), lập trình </span>
+<span lang="VI" style="font-family: Courier New">G98</span><span lang="VI">. 
+Lưu ý rằng giá trị R có ý nghĩa khác nhau trong chế độ khoảng cách tuyệt đối và chế độ khoảng cách tương đối.</span> <p><span lang="VI"><a href="#Top_Of_File">Quay lại đầu trang</a></span></p>
+
+
+<p> </p>
+<p> </p>
+</body>
+</html>
